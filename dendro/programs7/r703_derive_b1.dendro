@@ -1,0 +1,10 @@
+# 鏈 B 第一段：現象（recall 隨失真下降）→ 定理 B1（間隙判據）→ 演算法 B1（可計算下界）
+theorem T3 := mode cert id=B1
+algo G3 := mode apply id=B1
+claim soundness := T3.cert.sound == true
+claim bound_tight := T3.cert.slack < 0.01
+claim distortion_small := T3.cert.epsilon < 0.01
+claim recall_full := G3.recall > 0.99
+claim bound_full := G3.recall_lower_bound > 0.99
+claim gap_dominates := G3.gap_min > 0.09
+claim critical_coord_matters := G3.drop_critical_recall == 0

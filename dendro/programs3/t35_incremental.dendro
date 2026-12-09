@@ -1,0 +1,37 @@
+# T35 動態增量式樹更新 / dynamic incremental tree update
+# 形式: L1 claim  H2 energy  H3 tile  L2 forall
+
+let n = 1024
+let c = merges(n)
+
+# 定理: 從 0 數到 n-1 的合併次數 = n - popcount(n)；翻轉總數 = 2n - popcount(n)
+claim merge_identity := c.merges == n - 1
+claim amortized_flips := abs(c.mean_flips - 2) < 0.01
+claim worst_case_log := c.max_flips == 11
+
+# 增量 vs 重建：只重算 log n 個節點
+let h = segheight(n)
+claim height_log := h == 10
+claim energy_ratio := n / (4 * h) > 20
+
+# H2: 增量更新的能量帳本（只做 O(log n) 次運算）
+energy incremental cap=1e-4 freq=2.0e9 volt=0.75 alpha=0.1 {
+  forall i in [1, 2, 3, 4] { let x = dot([1, 1, 1, 1], [1, 1, 1, 1]) }
+}
+claim budget_ok := incremental.cap_ok
+
+# H3: 記憶體階層 —— 增量只碰 O(log n) 個節點
+tile inc_tile n=1024 block=1 model=update cache=32768 { }
+claim dram_traffic := inc_tile.traffic_gain > 40
+claim fits_cache := inc_tile.fits_cache
+
+# L2: 對所有規模，攤還成本 <= 2
+forall k in [16, 64, 256, 1024] { merges(k).mean_flips <= 2 }
+
+# ---- 交叉驗證輸出 ----
+let out_merges = c.merges
+let out_flips = c.flips
+let out_mean_flips = c.mean_flips
+let out_height = h
+let out_dram_gain = inc_tile.traffic_gain
+let out_energy_j = incremental.energy_j

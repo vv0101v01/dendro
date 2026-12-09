@@ -1,0 +1,36 @@
+# T68 動態高階超圖／超樹拉普拉斯譜 / dynamic hypergraph & hypertree Laplacian spectrum
+# 形式: D10 hyper  L4 logic  L1 claim  L2 forall
+
+hyper G order=3 nodes=6 edges=[[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5]] {
+  let spectrum = spec(G.L)
+  let lambda2 = G.lambda2
+}
+
+claim connected_zero := G.zero_eigenvalues == G.components
+claim connected_spectrum := G.lambda2 > 0
+claim cheeger_bounds := G.cheeger.lower <= G.cheeger.cheeger && G.cheeger.cheeger <= G.cheeger.upper + 1e-9
+
+# 動態增邊: Weyl 不等式 |lambda_k(L+dA) - lambda_k(L)| <= ||dA||
+hyper G2 order=3 nodes=6 edges=[[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [0, 2, 4]] { }
+claim weyl := abs(max(spec(G2.L)) - max(spec(G.L))) <= normfro(G2.L - G.L) + 1e-9
+claim edge_rank := G2.ranks[0] == 3
+
+# 超樹: GYO 條件 sum(|e|-1) = |V|-1 且連通
+claim hypertree := hyptree(5, [[0, 1], [1, 2], [2, 3], [3, 4]])
+claim not_hypertree := !hyptree(3, [[0, 1, 2], [0, 1], [1, 2]])
+
+# L4: 高階（二階）邏輯 —— 「連通性」即關係的傳遞閉包是全域關係
+logic reach_total := forall R/2 size 4 base total { all x : all y : x = y || R(x, y) || R(y, x) }
+claim logic_holds := reach_total.holds
+
+# L2: 對所有超邊秩 r，關聯矩陣行和 = r
+forall e in [[0, 1], [0, 1, 2]] { len(e) <= 3 }
+
+# ---- 交叉驗證輸出 ----
+let out_zero = G.zero_eigenvalues
+let out_lambda2 = G.lambda2
+let out_cheeger = G.cheeger.cheeger
+let out_spec_max = max(spec(G.L))
+let out_spec_max2 = max(spec(G2.L))
+let out_weyl_ok = abs(max(spec(G2.L)) - max(spec(G.L))) <= normfro(G2.L - G.L) + 1e-9
+let out_hypertree = hyptree(5, [[0, 1], [1, 2], [2, 3], [3, 4]])

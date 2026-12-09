@@ -1,0 +1,6 @@
+# T3 交互式定理證明與依賴證明項的迭代譜
+depend D := term plus n 2 m 1
+claim plus_is_binary := D.type == "('pi', '_', ('Nat',), ('pi', '_', ('Nat',), ('Nat',)))"
+claim subject_reduction := D.subject_reduction_ok
+claim spectrum_slope_three := D.spectrum_slope == 3.0
+claim normalises := D.steps > 0

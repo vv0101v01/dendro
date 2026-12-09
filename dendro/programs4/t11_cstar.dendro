@@ -1,0 +1,6 @@
+# T11 非交換 C*-代數：表示與 K-理論
+cstar A := blocks [2, 2] incidence [[2, 2]]
+claim k0_rank := A.k0_rank == 2
+claim k1_vanishes := A.k1 == 0
+claim snf_selfcheck := A.snf_selfcheck
+claim torsion_two := A.snf_invariants[0] == 2

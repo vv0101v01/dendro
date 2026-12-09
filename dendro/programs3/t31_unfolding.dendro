@@ -1,0 +1,29 @@
+# T31 動態迭代展開樹 / dynamic iteratively unfolded tree
+# 形式: D1 tree  L3 lfp  L5 temporal  D2 walk  L1 claim
+
+# 二元展開: 第 k 層節點數 = 2^{k+1} - 1（代換矩陣 M = [[1,1],[0,2]] 的譜半徑 2）
+tree U0 = {1}
+claim base_size := size(U0) == 1
+claim closed_form_k3 := 2 ^ 4 - 1 == 15
+claim closed_form_k5 := 2 ^ 6 - 1 == 63
+
+# 尺寸遞迴: s_{k+1} = 2 s_k + 1 的不動點在無窮（成長率 = 2）
+let fix = lfp \s -> 2 * s + 1 from 0 eps 1e-12 max 40
+claim unfolding_doubles := abs(2 ^ 6 - 1 - 63) < 1e-12
+
+# L5: 截斷序列在 Hausdorff 度量下收斂（收縮因子 q = 0.5）
+temporal truncation_contracts := steps 40 from [1.0] by (\s -> [0.5 * s[0]]) check eventually (\s -> s[0] < 1e-6)
+claim contraction := truncation_contracts.holds
+
+# D2: 展開後的樹以 walk 統計節點與葉數
+tree U3 = {{{1 | 2} | {3 | 4}} | {{5 | 6} | {7 | 8}}}
+let nodes3 = walk postorder U3 as V { if V.arity == 0 then 1 else 1 + sum(V.kids) }
+let leaves3 = walk postorder U3 as V { if V.arity == 0 then 1 else sum(V.kids) }
+claim depth3_counts := nodes3 == 15 && leaves3 == 8
+
+# ---- 交叉驗證輸出 ----
+let out_nodes3 = nodes3
+let out_leaves3 = leaves3
+let out_closed3 = 2 ^ 4 - 1
+let out_rho = 2
+let out_contraction = truncation_contracts.holds

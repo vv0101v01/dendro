@@ -1,0 +1,7 @@
+# T10 動態共譜樹：8 節點共譜不合同對 + 嫁接實驗
+cospec CS := mode search nmax 10 graft 1
+claim pair_exists := CS.found == true
+claim not_isomorphic := CS.isomorphic == false
+claim same_spectrum := CS.same_spectrum == true
+claim walks_equal := CS.walks_equal == true
+claim subtree_spectra_differ := CS.subtree_spectra_differ == true

@@ -1,0 +1,7 @@
+# T2 元符號、元索引—神經橋接與檢索泛化
+metaindex I := mode bridge bits 6 k 5
+claim iso_bridge_perfect := I.recall_iso_bridge > 0.999999
+claim lossy_bridge_degrades := I.recall_lossy_bridge < 0.999
+claim two_level_exact := I.two_level_exact == true
+claim work_reduced := I.work_ratio < 0.6
+claim symbols := I.n_symbols == 64

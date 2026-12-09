@@ -1,0 +1,6 @@
+# T5 稜鏡／prismatic：Frobenius 迭代濾子軌道譜
+prism P := p 2 n 4 depth 6
+claim frobenius_is_ring_hom := P.frobenius_is_ring_hom
+claim filtration_dim_law := P.dim_match
+claim fv_eq_vf_eq_p := P.FV_eq_VF_eq_p
+claim teichmuller_roots := P.roots_ok

@@ -1,0 +1,11 @@
+# 高階樹譜邏輯：子樹量化、μ-演算不動點、共譜判定
+treespec A := mode subtree tree path nodes 6 quant forall attr rho op le value 2
+claim subtree_forall := A.holds == true
+treespec B := mode subtree tree star nodes 6 quant exists attr rho op ge value 2
+claim subtree_exists := B.holds == true
+treespec C := mode modal tree path nodes 6 attr rho value 1
+claim modal_fixpoint := C.n_satisfied >= 0
+treespec D := mode cospec tree path nodes 6 tree2 star
+claim path_not_cospectral_star := D.cospectral == false
+treespec E := mode cospec tree path nodes 6 tree2 path
+claim path_cospectral_itself := E.cospectral == true

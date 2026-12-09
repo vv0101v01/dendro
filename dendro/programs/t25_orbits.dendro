@@ -1,0 +1,39 @@
+# T25 重組鏈接樹圖 + 五類軌道 / recombination linkage graph and five orbit families
+# 形式: D6 orbit (×5)  H1 kernel  L1 claim
+
+# (1) 演化算子軌道: 連鎖不平衡以 (1-r) 幾何衰減
+let r = 0.2
+let o1 = orbit x' = (1 - r) * x from 1 steps 40 watch abs(x)
+claim orbit_evolutionary := abs(fit_rate(o1.watch) - log(1 - r)) < 0.01
+
+# (2) 複平面奇異點軌道: lambda(r) = (1-r) + i sqrt(r(1-r))，不變量 |lambda|^2 = 1-r
+let o2 = orbit s' = s + 0.05 from 0.05 steps 19 watch abs(complex(1 - s, sqrt(abs(s * (1 - s))))) ^ 2 - (1 - s)
+claim orbit_singularity := abs(last(o2.watch)) < 1e-12
+
+# (3) 前沿極值擴張軌道: 首達時間的斜率 = log 2 / log(1+lambda)
+let lam = 0.35
+let o3 = orbit z' = z * (1 + lam) from 1 steps 30 watch log(z)
+claim orbit_frontier := abs((o3.watch[29] - o3.watch[0]) / 29 - log(1 + lam)) < 1e-9
+
+# (4) 穩定/不穩定流形軌道: 角度差以 lambda_s/lambda_u 收縮
+let o4 = orbit v' = [0.5 * v[0], 1.4 * v[1]] from [0.001, 0.001] steps 40 watch abs(atan(v[1] / v[0]) - pi / 2)
+claim orbit_manifold := abs(fit_rate(o4.watch) - log(0.5 / 1.4)) < 0.01
+
+# (5) 增廣記憶相空間軌道: 延遲嵌入保持 Lyapunov 指數
+let o5 = orbit x' = 3.7 * x * (1 - x) from 0.3 steps 2000 watch log(abs(3.7 * (1 - 2 * x)))
+claim orbit_augmented := abs(mean(take(1200, rev(o5.watch))) - 0.3549) < 0.02
+
+# 重組樹圖: 顯示樹 = 生成樹 = 2^r
+claim arborescence_3 := arborescences(3) == 8
+claim arborescence_4 := arborescences(4) == 16
+
+# 硬體協作: 分枝增益的矩陣乘法排程（lane 分塊）與能量估計
+kernel threads=4 lanes=4 dtype=f64 {
+  trace(matmul([[1, 2], [3, 4]], [[0.5, 0], [0, 0.25]]))
+}
+
+# ---- 交叉驗證輸出 ----
+let out_ld_gap = abs(fit_rate(o1.watch) - log(1 - r))
+let out_manifold_gap = abs(fit_rate(o4.watch) - log(0.5 / 1.4))
+let out_lyapunov = mean(take(1200, rev(o5.watch)))
+let out_singularity_dev = abs(last(o2.watch))

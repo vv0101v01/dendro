@@ -1,0 +1,7 @@
+# T1 元算子、元流形與函數空間泛化：ad_A 是李代數同態，spec(ad_A) = spec(A) − spec(A)
+metaop M := mode operator
+claim lie_homomorphism := M.lie_homomorphism_residual_zero == true
+claim spectrum_is_difference := M.charpoly_matches_spec_diff == true
+claim dim_is_n_squared := M.dim == 25
+claim similarity_invariant := M.similarity_invariant == true
+claim diagonal_case := M.diagonal_case_exact == true

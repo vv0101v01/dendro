@@ -1,0 +1,7 @@
+# T3 超譜樹：超圖 Laplacian 的零特徵值數 = 連通分量數；λ_max = 2 ⇔ 二分
+dynspec HY := mode hyper
+claim nullity_equals_components := HY.nullity_matches_components == true
+claim spectrum_in_range := HY.spectra_in_unit_interval == true
+claim bipartite_iff_lambda2 := HY.bipartite_iff == true
+claim enumeration_clean := HY.graph_enum.mismatches == 0
+claim graphs_enumerated := HY.graph_enum.graphs == 63

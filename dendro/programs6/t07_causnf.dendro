@@ -1,0 +1,7 @@
+# T7 可驗證因果正規範形邏輯學習
+coverage K := mode learn
+claim joint_normalised := K.n_states == 16
+claim ci_conditional_independence := K.ci_residuals.v2_v3_given_v1 == "0"
+claim ci_dependence_detected := K.ci_residuals.v2_v3 != "0"
+claim do_calculus_exact := K.do_residual == "0"
+claim cpdag_matches := K.cpdag_matches_truth == true

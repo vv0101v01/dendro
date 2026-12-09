@@ -1,0 +1,6 @@
+# T4 張量網路重整化群：鍵維度截斷迭代
+tensor T := chimax 4 steps 6
+claim truncation_exact := T.trunc_err_residual[0] < 1e-12
+claim one_step_fixed_point := T.one_step_fixed_point_gap < 1e-12
+claim relative_error_saturates := T.rel_saturates
+claim bond_two := T.bond_chi == 2

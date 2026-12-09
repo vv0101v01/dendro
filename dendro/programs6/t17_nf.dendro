@@ -1,0 +1,22 @@
+# 規範形式引擎：21+1 個舊編號 → 16 條規範形式；六個判定程序
+nf D := mode dedupe
+claim distinct_forms := D.distinct == 16
+claim numbers_resolved := D.numbers == 22
+claim aliasing := D.alias_groups[3].numbers[0] == "12.1"
+nf E := mode equal topic=T1 other=T1
+claim self_equal := E.equal == true
+nf H1 := mode hash topic=T4
+nf H2 := mode hash topic=T5
+claim different_hash := H1.hash != H2.hash
+nf P1 := mode decide case poly_expand
+claim poly_identity := P1.holds == true
+nf P2 := mode decide case rat_telescope
+claim rat_identity := P2.holds == true
+nf P3 := mode decide case sum_odd
+claim exact_enum := P3.holds == true
+nf P4 := mode decide case rooted_trees
+claim integer_count := P4.holds == true
+nf P5 := mode decide case harmonic_order
+claim order_decider := P5.holds == true
+nf P6 := mode decide case path_laplacian
+claim spectral_decider := P6.holds == true

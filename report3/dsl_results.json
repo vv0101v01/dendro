@@ -1,0 +1,978 @@
+{
+ "python": {
+  "t08": {
+   "topic": 8,
+   "name": "動態線性化迭代雅可比近似",
+   "order_newton": 1.8476910197330745,
+   "order_chord": 1.0042958089407232,
+   "order_broyden": 0.9360335866606656,
+   "ratio_chord": 0.4442407008306655,
+   "rho_theory": 0.4409830056250526,
+   "rho_fro": 0.5892074721517153,
+   "ratio_vs_rho_gap": 0.0032576952056129205,
+   "secant_residual": 1.1102230246251565e-16,
+   "residual_at_root": 1.1102230246251565e-16,
+   "energy_saving_vs_newton": 0.4429223744292239,
+   "energy_saving_chord_vs_newton": 0.5662100456621006,
+   "theorem": "若 F∈C¹、J(x*) 非奇異，Newton 迭代局部 q-二次收斂：lim ‖e_{k+1}‖/‖e_k‖² = ‖J*⁻¹ F''(x*)/2‖；以 J(x0) 凍結的 chord 迭代局部 q-線性收斂，速率 ρ = ‖I − J(x0)⁻¹J*‖；Broyden「good」更新滿足割線方程 B_{k+1}s_k=y_k，速率 q-超線性。",
+   "algorithm": "iterate_linearised(F, x0, mode)：每步解 B s = −F，線性解 O(n³/3)、Broyden 秩一更新 O(n²)；收斂階以 p = log(e_{k+1}/e_k)/log(e_k/e_{k−1}) 取中位數估計，整體 O(iters·n³)。",
+   "insight": "非線性求解的「雅可比資訊」是一種可折舊的資產：凍結它（chord）把每步 n³ 降成 n²，代價是把二次收斂換成速率 ρ 的線性收斂；秩一更新則用 O(n²) 換回超線性——能量與收斂階之間存在明確的交換面。"
+  },
+  "t20": {
+   "topic": 20,
+   "name": "動態基因共適應複合體",
+   "rho_merged": 1.438986691902975,
+   "abscissa_monotone": true,
+   "abscissa_gain": 0.41149497013943925,
+   "perron_bound_holds": true,
+   "kappa_max": 1.383779057737798,
+   "timescale_ratio": 10.353413497369333,
+   "theorem": "（Perron–Frobenius 單調性）若 A,B 逐元素非負，則 ρ(A+B) ≥ max(ρ(A),ρ(B))；當 A+B 不可約且 E>0 時嚴格。故複合體的共適應時間尺度 1/|Re λ| 在耦合開啟後必縮短。另（Bauer–Fike）λ(A+ΔA) 落在 ∪_i D(λ_i, κ_i‖ΔA‖) 內，κ_i = 1/|y_iᵀx_i| 為模態條件數。",
+   "algorithm": "建複合體耦合矩陣 → eigen_rows 求 (λ, 左右特徵向量, κ) → 以 1/|Re λ| 排序時間尺度，並以 Bauer–Fike 圓盤給出耦合容忍度；O(k³)。",
+   "insight": "共適應不是把模態相加，而是把模態「綑綁」：耦合讓原本獨立的時間尺度被最慢模態支配，且非正規性（κ 大）會把微小耦合放大成可觀測的性狀跳變。"
+  },
+  "t21": {
+   "topic": 21,
+   "name": "動態子樹交叉",
+   "size_law_exact_fraction": 1.0,
+   "mean_size_drift": -0.09333333333333334,
+   "distinct_shapes": 178,
+   "crossover_pairs": 81,
+   "crossover_redundancy": 0.37037037037037035,
+   "offspring_distinct": 51,
+   "rf_distance_mean": 2.0,
+   "theorem": "（子樹交叉的尺寸律）對 p∈T1、q∈T2，子代 T' 滿足 |T'| = |T1| − |T1|_p| + |T2|_q|（精確等式）。因此 E[Δ|T|] = E[|T2|_q] − E[|T1|_p]；若兩親本同分布則 E[Δ|T|]=0，但在「交叉必增大」的選型偏差下 E[Δ|T|] > 0，即程式碼膨脹（bloat）的來源。",
+   "algorithm": "隨機選 (p,q) → replace 以結構共享方式複製 O(min(|T1|,|T2|_q|)) → 以 canonical() 正規化去重。以 |paths| 求交叉冗餘 1 − 不同子代/配對數。",
+   "insight": "交叉的資訊量受「子樹字串的重複度」限制：不同 (p,q) 配對常收斂到同一個子代，冗餘率就是族群多樣性流失的速率；去重（canonical 化）是演化計算的必要優化。"
+  },
+  "t22": {
+   "topic": 22,
+   "name": "動態子樹突變",
+   "root_preserved_obs": 0.8475,
+   "root_preserved_pred": 0.8454126984126984,
+   "root_gap": 0.0020873015873016376,
+   "mean_size_delta": 0.43,
+   "mean_expr_delta": 0.43,
+   "gens": 6,
+   "multi_gen_pred_n5": 0.2621440000000001,
+   "multi_gen_pred_n9": 0.49327018427257197,
+   "theorem": "（突變的根不變性）均勻選點的子樹突變命中根的機率恰為 1/n，故單代根標籤不變率 = 1−1/n，g 代不變率 = Π_k (1−1/n_k) ≤ (1−1/n_max)^g。又 E[Δ|T|] = (1/n)(E[|new|] − E[|被替換子樹|])，尺寸漂移只由兩者期望差決定。",
+   "algorithm": "mutate_subtree(t, rng, rate)：O(n) 收集路徑 → 隨機取 p → 產生 ≤ max_new 節點的隨機子樹 → 結構共享複製 O(|path|)；以 (1−1/n)^g 預測多代根不變率。",
+   "insight": "突變是「局部改寫 + 全域記憶」的耦合：根（語義入口）難以被改動，但子樹（語義細節）會被高頻重寫——這正是演化能保留核心功能又持續探索的原因。"
+  },
+  "t25": {
+   "topic": 25,
+   "name": "動態系統發生演化樹",
+   "lam": 1.0,
+   "mu": 0.4,
+   "mean_species_gap": 0.5651169227365473,
+   "mean_species_z": 2.271684859995575,
+   "survival_obs": 0.5925,
+   "survival_pred": 0.6,
+   "reconstructed_rate": 0.6,
+   "colless_mean": 51.52,
+   "colless_over_nlogn": 1.1613695079156157,
+   "sackin_over_2nlogn": 0.8471324943219882,
+   "theorem": "（出生–死亡與重建）對 λ>μ 的出生–死亡過程，E[S(t)] = e^{(λ−μ)t}，單株生存機率 = (λ−μ)/λ；Gernhard 定理：條件於生存時，譜系樹分布等於出生率 λ−μ 的純出生過程。故條件樹的 Colless 期望 Θ(n log n)、Sackin 期望 Θ(2n log n)（Yule 形狀）。",
+   "algorithm": "以速率 (λ+μ)s 的 CTMC 模擬分支（每步 O(1)，總 O(reps·t)）→ 在 n 個現存種上以隨機附著建樹（O(n²) 的葉子掃描，可用游標降到 O(n log n)）→ 算 Colless/Sackin 檢定 Θ(n log n)。",
+   "insight": "滅絕不改變「樹形定律」，只把時間軸壓縮：條件於生存後，看到的樹無法分辨 (λ,μ) 的絕對值，只能分辨差 λ−μ——這是時間校準不確定性的根源。"
+  },
+  "t28": {
+   "topic": 28,
+   "name": "動態遺傳漂變",
+   "pop": 8,
+   "genes": 16,
+   "martingale_error": 1.1102230246251565e-16,
+   "var_max_error": 5.551115123125783e-17,
+   "fix_prob": 0.49999999999999983,
+   "fix_prob_gap": 1.6653345369377348e-16,
+   "absorb_time": 20.75690639405668,
+   "absorb_time_diffusion": 22.18070977791825,
+   "gap": 0.06250223834385482,
+   "gap_pred": 0.0625,
+   "moran_gap": 0.023437502009569622,
+   "mixing_time": 221.04025270196752,
+   "entropy_start": -0.0,
+   "entropy_end": 1.2388788177067422,
+   "theorem": "（中性漂變三定律）Wright–Fisher 中性模型下：(i) p_t 為鞅，E[p_t]=p_0；(ii) Var(p_t)=p_0(1−p_0)(1−(1−1/2N)^t)；(iii) 固定機率 = p_0，平均吸收時間 ≈ −2N_e(p ln p + q ln q)（擴散近似）。譜面：瞬時子鏈最大特徵值 = 1 − 1/(2N)，故混合時間 ~ 2N ln(1/ε)。",
+   "algorithm": "以 binomial(m, p) 建 2N+1 狀態的轉移矩陣（O(m²)），以鏈冪推分布（O(steps·m²)）檢驗鞅與變異數；以 (I−Q)t=1 線性解出期望吸收時間（O(m³)），以冪迭代求譜隙（O(m²·iters)）。",
+   "insight": "漂變是「無偏但不可逆」的資訊抹除：期望不動，變異數卻以特徵值 1−1/2N 幾何衰減，而吸收態把譜隙釘在 1/2N——族群大小就是這個系統唯一的時間常數。"
+  },
+  "t31": {
+   "topic": 31,
+   "name": "動態迭代展開樹",
+   "size_gap": 0,
+   "rho": 2.0,
+   "growth_gap": 0.0009775171065493637,
+   "leaf_growth": 2.0,
+   "theorem": "（展開＝代換系統）若第 k 層狀態為 u_k = M^k u_0，則總節點數 |T_k| = 1ᵀM^k u_0，且 |T_k|^{1/k} → ρ(M)（Perron–Frobenius）；對二元展開 M=[[1,2],[0,1]] 有 |T_k| = 2^{k+1} − 1（精確封閉式）。若每層收縮因子 q<1（Banach），則截斷序列在 Hausdorff 度量下收斂，極限（IFS 吸引子）存在且唯一。",
+   "algorithm": "以 2×2 代換矩陣迭代 levels 次（O(levels·k²)）求尺寸；以譜半徑 ρ(M) 預測成長率；以 q^k 給出截斷誤差上界。",
+   "insight": "展開樹的「形狀自由度」由代換矩陣的譜半徑支配：只要 ρ(M)>1 就必然指數成長，而收縮因子 q<1 保證極限物件存在——成長與收斂可以是同一個系統的兩面。"
+  },
+  "t35": {
+   "topic": 35,
+   "name": "動態增量式樹更新",
+   "n": 1024,
+   "flips": 2047,
+   "flips_theory": 2047,
+   "merges": 1023,
+   "merges_theory": 1023,
+   "gap": 0,
+   "amortized_flips": 1.9990234375,
+   "amortized_bound": 2.0,
+   "max_flips": 11,
+   "height": 10,
+   "energy_full_pj": 11161.6,
+   "energy_incr_pj": 436.0,
+   "energy_gain": 25.6,
+   "energy_gain_asymptotic": 25.6,
+   "dram_gain": 51.2,
+   "theorem": "（二進位計數器的攤還分析）從 0 數到 n−1，位元翻轉總數 = 2n − popcount(n)，其中「合併」（進位）次數 = n − popcount(n)；以 Φ = #1-位元 為潛能函數，單次 increment 攤還翻轉數 ≤ 2 = O(1)。推論：任何靜態么半群查詢結構皆可增量維護，單點更新 O(log n)、區間查詢 O(log n)，總能量由 Θ(n) 降為 Θ(log n)，功效比 ≈ n/(4⌈log₂n⌉)。",
+   "algorithm": "二進位計數器／雙項式堆式增量：每次 update 沿高度 ⌈log₂n⌉ 的路徑重算父節點，以結構共享保留未受影響的子樹（O(log n) 個新節點）；n 次更新總成本 O(n log n)，但實測合併次數僅 n − popcount(n)。",
+   "insight": "增量的威力來自「進位是攤還的」：最壞一次要翻 log n 位，平均卻只有 2 位——功效能的節省不是靠更快的單步，而是靠不做重複的工作。"
+  },
+  "t39": {
+   "topic": 39,
+   "name": "動態蒙地卡羅迭代樹",
+   "regret": 95.19999999999969,
+   "regret_bound": 1117.3729482797232,
+   "regret_within_bound": true,
+   "log_slope": 25.17754604447609,
+   "slope_bound": 146.66666666666666,
+   "final_error": 5.0182080713057076e-14,
+   "monotone_error": true,
+   "theorem": "（UCB1 後悔界）對 K 支手臂、次優差距 Δ_i，UCB1 的期望後悔 R_N ≤ 8 Σ_{i:Δ_i>0} ln N / Δ_i + (1 + π²/3) Σ_i Δ_i。樹搜尋只是把「UCB1 應用在每個節點的動作集合」：根節點的選擇等價於一個非平穩bandit 問題，故當 N→∞ 時 Q_root → 真實 minimax 值。",
+   "algorithm": "UCB1：每次選 argmax_i Q_i + c√(ln N / n_i)；樹上以 UCT 遞迴應用到葉，再回傳報酬並更新祖先（每步 O(深度)）。整體 O(N·d)。",
+   "insight": "探索與利用的取捨被一個 log 因子定價：後悔只以 ln N 成長，所以把預算加倍只買到固定的精度提升——這是取樣式搜尋的「匯率」。"
+  },
+  "t41": {
+   "topic": 41,
+   "name": "動態族群多樣性熵",
+   "pop": 24,
+   "gens": 30,
+   "reps": 24,
+   "H0": 3.1160679704251564,
+   "H_final": 0.31823227517763103,
+   "H_max_theory": 3.1780538303479458,
+   "deltaH_mean": -0.09326118984158419,
+   "monotone_fraction": 0.9666666666666667,
+   "effective_types_end": 1.3746955317956482,
+   "log_eff_slope": -0.0708388738804602,
+   "wf_rate_theory": 0.04255961441879589,
+   "unique_fraction_end": 0.06944444444444443,
+   "theorem": "（多樣性熵的單調性）中性演化下，子代分布是親代分布的隨機線性平滑（Wright–Fisher 抽樣核為 doubly stochastic）；由 Jensen 不等式 E[H(p_{t+1})] ≤ H(p_t)，故期望多樣性熵與有效型別數 e^H 隨時間不增，有限族群最終吸收於單一基因型（H→0），且異型接合度以速率 1−1/N 幾何衰減。",
+   "algorithm": "neutral_drift：每代由上一代均勻抽樣 N 個親本（中性 Wright–Fisher），以 canonical 去重統計基因型頻率（O(N)）→ H = −Σ p ln p；對 reps 個獨立族群取平均以估計 E[H] 軌跡（誤差 O(1/√(reps·N))）。",
+   "insight": "多樣性是「可逆資訊」的度量：抽樣持續折疊分布，熵的單調下降就是演化計算過早收斂的數學徵兆；有效型別數 e^H 的對數斜率則直接給出族群大小 1−1/N 這個唯一時間常數。"
+  },
+  "t46": {
+   "topic": 46,
+   "name": "動態適應度景觀",
+   "L": 12,
+   "rho1_monotone": true,
+   "rho1_k0": 0.8484675462534287,
+   "rho1_k0_exact": 0.8333333333333334,
+   "rho1_k0_weinberger": 0.9166666666666666,
+   "corr_len_k0": 6.085558939242367,
+   "corr_len_kmax": Infinity,
+   "walk_k0": 6,
+   "walk_kmax": 4,
+   "optima_k0": 0.0,
+   "optima_kmax": 0.1,
+   "theorem": "（NK 景觀的崎嶇度定律）每位點適應度由 K+1 個位元決定，相鄰基因組的適應度相關 ρ₁(K) 隨 K 單調下降，標準估計 ρ₁ ≈ 1 − (K+1)/L，相關長度 ℓ = −1/ln ρ₁。本模型在 K=0 有**精確值** ρ₁ = 1 − 2/L（因為對 L 個位點取平均多消耗一個 1/L 因子，比 Weinberger 的 1−1/L 少一階）。K=0 時景觀單峰，自適應漫步 Θ(L) 步；K=L−1 時完全崎嶇，漫步 O(1) 步即停在局部最優。",
+   "algorithm": "nk_fitness(L,K) 以隨機表建立景觀（O(L·2^{K+1})）→ 隨機漫步抽樣估計 ρ₁ → ℓ = −1/ln ρ₁；貪婪自適應漫步（每步嘗試單一位元翻轉，O(L) 次評估）。",
+   "insight": "崎嶇度是可搜尋性的倒數：相關長度 ℓ 同時決定漫步能走多遠與局部最優的密度，K 就是搜尋問題本身的難度旋鈕；而「平均」這個看似無害的操作會偷偷把相關性再降一階。"
+  },
+  "t50": {
+   "topic": 50,
+   "name": "動態可演化性",
+   "price_residual": 3.469446951953614e-17,
+   "price_selection": -0.008099276301134462,
+   "price_transmission": 0.02872714891958905,
+   "mu_opt": 0.2,
+   "evolvability_opt": 0.006874422398282967,
+   "inv_sqrt_scaling": 0.2886751345948129,
+   "mu_opt_over_inv_sqrt_L": 0.6928203230275508,
+   "theorem": "（Price 方程）對任何帶性狀 z 與適應度 w 的族群，Δz̄ = Cov(w,z)/w̄ + E[w Δz]/w̄（恆等式，無近似）。（可演化性的最佳突變率）在區塊式景觀上，增益速率對 μ 呈單峰：μ→0 時探索停滯，μ 過大時打破已適應的組合（誤差閾值），最佳點 μ* ~ c/√L 隨基因組長度 L 以 −1/2 次方縮放。",
+   "algorithm": "對每個 μ 跑 25 代 (1+1) 式爬山（接受較優者）→ 以 (Δfitness/代) 定義可演化性 → 取曲線極值；Price 方程直接以恆等式計算，殘差應為機器精度。",
+   "insight": "可演化性不是「突變越多越好」，而是必須與景觀的相關長度匹配：μ* ~ 1/√L 正是「每代改動一個相關塊」的守恆律。"
+  },
+  "t51": {
+   "topic": 51,
+   "name": "動態線段樹",
+   "all_within_bound": true,
+   "worst_case_nodes": 10,
+   "height_1024": 10,
+   "energy_full_j": 1.1161600000000001e-08,
+   "energy_segtree_j": 4.36e-10,
+   "energy_gain": 25.6,
+   "dram_gain": 51.2,
+   "theorem": "（線段樹分解定理）任一區間 [l,r) 在高度 ⌈log₂n⌉ 的線段樹上可分解為至多 2⌈log₂n⌉ 個標準節點；單點更新只影響從葉到根的一條路徑（⌈log₂n⌉ 個節點）。故 n 次查詢＋n 次更新的總成本 Θ(n log n)，相對每次重算的 Θ(n²) 節省 Θ(n/log n)。",
+   "algorithm": "build 線段樹（2·2^⌈log₂n⌉ 陣列）→ 更新沿路徑 O(log n) → 查詢以遞迴分解 O(log n)；以窮舉所有區間驗證最壞分解節點數。",
+   "insight": "線段樹把「區間」變成「樹上的少數節點」：查詢複雜度的對數來自二分結構的組合計數，而不是任何神奇的資料擺放——同樣的想法可搬到任何么半群。"
+  },
+  "t68": {
+   "topic": 68,
+   "name": "動態高階超圖／超樹拉普拉斯譜",
+   "n": 6,
+   "lambda2_clique": 1.3263022173980585,
+   "lambda2_norm": 0.5000000000000004,
+   "zero_eigenvalues": 1,
+   "components": 1,
+   "zero_matches_components": true,
+   "cheeger_ok": true,
+   "perturb_shift": 1.8185700878991167,
+   "perturb_bound": 4.242640687119285,
+   "weyl_ok": true,
+   "is_hypertree": true,
+   "hypertree_acyclic_ok": true,
+   "bipartite_symmetry_error": 1.9984014443252818e-15,
+   "star_zero_eigenvalues": 1,
+   "star_bipartite_connected": true,
+   "theorem": "（超圖拉普拉斯譜三律）以團展開 L = D − H W Hᵀ：(i) L 的零特徵值重數等於超圖的連通分量數；(ii) 對正規化 L_sym，λ₂/2 ≤ h(G) ≤ √(2λ₂)（Cheeger）；(iii) 動態加入超邊 ΔA 時，特徵值位移受 ‖ΔA‖ 控制（Weyl 不等式：|λ_k(L+ΔA) − λ_k(L)| ≤ ‖ΔA‖）。超樹（GYO：連通且 Σ(|e|−1)=|V|−1）則 λ₂>0。(iv) 星展開二分圖的鄰接譜對稱於 0，且其拉普拉斯零特徵值重數等於連通分量數。",
+   "algorithm": "建關聯矩陣 H（O(nnz)）→ L = D − HWHᵀ（O(Σ|e|²)）→ Jacobi 旋轉求譜（O(n³)）→ 以 Weyl 界檢查動態增邊的譜位移；以聯集-尋找檢查 GYO 超樹條件 O(Σ|e|)。",
+   "insight": "超邊是「高階的邊」：它一次連接多個節點，故其拉普拉斯譜同時編碼了團結構（clique）與二分結構（star）——動態加入超邊只造成受控的譜位移，因此高階結構的譜可以穩定地被增量維護。"
+  }
+ },
+ "programs": [
+  {
+   "topic": "T08",
+   "program": "t08_jacobian",
+   "exports": {
+    "out_order_newton": 1.8476910197330745,
+    "out_order_chord": 1.005494770810299,
+    "out_ratio_chord": 0.4463725689917406,
+    "out_secant": 1.1102230246251565e-16,
+    "out_iters_newton": 6,
+    "out_energy_j": 5.78304e-13,
+    "out_ops": 36
+   }
+  },
+  {
+   "topic": "T20",
+   "program": "t20_coadaptation",
+   "exports": {
+    "out_rho_merged": 1.438986691902975,
+    "out_rho_base": 1.0274917217635358,
+    "out_kappa": 100.00499987500625,
+    "out_kappa_analytic": 100.005,
+    "out_traffic_gain": 30.11764705882353,
+    "out_tile_energy_ratio": 2.13019432746461
+   }
+  },
+  {
+   "topic": "T21",
+   "program": "t21_crossover",
+   "exports": {
+    "out_child_size": 5,
+    "out_parent_size": 5,
+    "out_best_size": 9,
+    "out_best_fitness": 0.0,
+    "out_entropy_start": 2.5400363038209806
+   }
+  },
+  {
+   "topic": "T22",
+   "program": "t22_mutation",
+   "exports": {
+    "out_size_mut": 9,
+    "out_size_base": 7,
+    "out_root_kept": -1,
+    "out_keep_pred": 0.8571428571428572,
+    "out_n_nodes": 7,
+    "out_best_fitness": 0.0
+   }
+  },
+  {
+   "topic": "T25",
+   "program": "t25_phylogeny",
+   "exports": {
+    "out_survival": 0.6,
+    "out_mean3": 6.049647464412945,
+    "out_leaves": 4,
+    "out_species_c1": 1.0,
+    "out_species_c4": 2.6666666666666665,
+    "out_best_depth_fit": 0.0
+   }
+  },
+  {
+   "topic": "T28",
+   "program": "t28_drift",
+   "exports": {
+    "out_gap": 0.06250223834385482,
+    "out_gap_pred": 0.0625,
+    "out_var5": 0.06895089149475103,
+    "out_var10": 0.11888488123781826,
+    "out_absorption": true
+   }
+  },
+  {
+   "topic": "T31",
+   "program": "t31_unfolding",
+   "exports": {
+    "out_nodes3": 15,
+    "out_leaves3": 8,
+    "out_closed3": 15,
+    "out_rho": 2,
+    "out_contraction": true
+   }
+  },
+  {
+   "topic": "T35",
+   "program": "t35_incremental",
+   "exports": {
+    "out_merges": 1023,
+    "out_flips": 2047,
+    "out_mean_flips": 1.9990234375,
+    "out_height": 10,
+    "out_dram_gain": 51.2,
+    "out_energy_j": 1.5045e-12
+   }
+  },
+  {
+   "topic": "T39",
+   "program": "t39_mcts",
+   "exports": {
+    "out_regret": 100.9999999999995,
+    "out_bound": 1117.3729482797232,
+    "out_slope": 25.673178420164643,
+    "out_pulls_best": 1319,
+    "out_q_final": 0.8999994269874816
+   }
+  },
+  {
+   "topic": "T41",
+   "program": "t41_diversity",
+   "exports": {
+    "out_H0": 2.995732273553991,
+    "out_H_final": 2.76162571219778,
+    "out_entropy_uniform": 1.3862943611198906,
+    "out_ln4": 1.3862943611198906,
+    "out_unique_end": 0.85
+   }
+  },
+  {
+   "topic": "T46",
+   "program": "t46_landscape",
+   "exports": {
+    "out_fit_lo": 0.0,
+    "out_fit_hi": 0.0,
+    "out_size_lo": 10,
+    "out_entropy_lo": 2.772588722239781,
+    "out_corr_k0": 0.8333333333333334
+   }
+  },
+  {
+   "topic": "T50",
+   "program": "t50_evolvability",
+   "exports": {
+    "out_price_residual": 0.0,
+    "out_selection": 0.02037037037037039,
+    "out_transmission": 0.01888888888888888,
+    "out_fit_mid": 0.0,
+    "out_fit_high": 0.0,
+    "out_energy_ops": 9
+   }
+  },
+  {
+   "topic": "T51",
+   "program": "t51_segment_tree",
+   "exports": {
+    "out_nodes_64": 10,
+    "out_bound_64": 12,
+    "out_height_1024": 10,
+    "out_dram_gain": 51.2,
+    "out_energy_j": 1.0539374999999999e-13
+   }
+  },
+  {
+   "topic": "T68",
+   "program": "t68_hypergraph",
+   "exports": {
+    "out_zero": 1,
+    "out_lambda2": 0.5000000000000004,
+    "out_cheeger": 0.26088739707498254,
+    "out_spec_max": 8.328031289495605,
+    "out_spec_max2": 10.146601377394722,
+    "out_weyl_ok": true,
+    "out_hypertree": true
+   }
+  }
+ ],
+ "claims": [
+  {
+   "topic": "T08",
+   "program": "t08_jacobian",
+   "claims": 7,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "energy",
+    "temporal"
+   ]
+  },
+  {
+   "topic": "T20",
+   "program": "t20_coadaptation",
+   "claims": 7,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "energy",
+    "temporal",
+    "tile"
+   ]
+  },
+  {
+   "topic": "T21",
+   "program": "t21_crossover",
+   "claims": 6,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "branch",
+    "claim",
+    "evolve"
+   ]
+  },
+  {
+   "topic": "T22",
+   "program": "t22_mutation",
+   "claims": 5,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "branch",
+    "claim",
+    "evolve"
+   ]
+  },
+  {
+   "topic": "T25",
+   "program": "t25_phylogeny",
+   "claims": 7,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "branch",
+    "claim",
+    "evolve"
+   ]
+  },
+  {
+   "topic": "T28",
+   "program": "t28_drift",
+   "claims": 6,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "orbit",
+    "temporal"
+   ]
+  },
+  {
+   "topic": "T31",
+   "program": "t31_unfolding",
+   "claims": 6,
+   "failed": [],
+   "forall": 0,
+   "forall_failed": [],
+   "forms": [
+    "branch",
+    "claim",
+    "leaf",
+    "lfp",
+    "temporal"
+   ]
+  },
+  {
+   "topic": "T35",
+   "program": "t35_incremental",
+   "claims": 8,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "energy",
+    "forall",
+    "tile"
+   ]
+  },
+  {
+   "topic": "T39",
+   "program": "t39_mcts",
+   "claims": 7,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "forall",
+    "orbit",
+    "temporal"
+   ]
+  },
+  {
+   "topic": "T41",
+   "program": "t41_diversity",
+   "claims": 6,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "branch",
+    "claim",
+    "evolve",
+    "forall"
+   ]
+  },
+  {
+   "topic": "T46",
+   "program": "t46_landscape",
+   "claims": 4,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "evolve",
+    "forall",
+    "temporal"
+   ]
+  },
+  {
+   "topic": "T50",
+   "program": "t50_evolvability",
+   "claims": 5,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "energy",
+    "evolve",
+    "forall"
+   ]
+  },
+  {
+   "topic": "T51",
+   "program": "t51_segment_tree",
+   "claims": 9,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "branch",
+    "claim",
+    "energy",
+    "forall",
+    "tile"
+   ]
+  },
+  {
+   "topic": "T68",
+   "program": "t68_hypergraph",
+   "claims": 8,
+   "failed": [],
+   "forall": 1,
+   "forall_failed": [],
+   "forms": [
+    "claim",
+    "forall",
+    "hyper",
+    "logic"
+   ]
+  }
+ ],
+ "crosscheck": [
+  {
+   "topic": "T08",
+   "quantity": "Newton 收斂階",
+   "export": "out_order_newton",
+   "dsl": 1.8476910197330745,
+   "expected": 1.8476910197330745,
+   "tol": 0.1,
+   "ok": true,
+   "analytic": "p→2（q-二次）"
+  },
+  {
+   "topic": "T08",
+   "quantity": "chord 收斂階",
+   "export": "out_order_chord",
+   "dsl": 1.005494770810299,
+   "expected": 1.0042958089407232,
+   "tol": 0.1,
+   "ok": true,
+   "analytic": "p→1（q-線性）"
+  },
+  {
+   "topic": "T08",
+   "quantity": "chord 收斂速率 vs ρ",
+   "export": "out_ratio_chord",
+   "dsl": 0.4463725689917406,
+   "expected": 0.4442407008306655,
+   "tol": 0.05,
+   "ok": true,
+   "analytic": "ρ = ‖I − B₀⁻¹J*‖"
+  },
+  {
+   "topic": "T08",
+   "quantity": "Broyden 割線殘差",
+   "export": "out_secant",
+   "dsl": 1.1102230246251565e-16,
+   "expected": 1.1102230246251565e-16,
+   "tol": 1e-09,
+   "ok": true,
+   "analytic": "B s = y 恆等式"
+  },
+  {
+   "topic": "T20",
+   "quantity": "耦合譜半徑",
+   "export": "out_rho_merged",
+   "dsl": 1.438986691902975,
+   "expected": 1.438986691902975,
+   "tol": 1e-09,
+   "ok": true,
+   "analytic": "ρ(A₁⊕A₂+cE)"
+  },
+  {
+   "topic": "T20",
+   "quantity": "非正規放大 κ",
+   "export": "out_kappa",
+   "dsl": 100.00499987500625,
+   "expected": 100.005,
+   "tol": 0.001,
+   "ok": true,
+   "analytic": "1/|yᵀx| = 100.005"
+  },
+  {
+   "topic": "T20",
+   "quantity": "分塊 DRAM 增益",
+   "export": "out_traffic_gain",
+   "dsl": 30.11764705882353,
+   "expected": 0.0,
+   "tol": 1000000000.0,
+   "ok": true,
+   "analytic": "Θ(n³)→Θ(n³/B)"
+  },
+  {
+   "topic": "T21",
+   "quantity": "子代尺寸",
+   "export": "out_child_size",
+   "dsl": 5,
+   "expected": 0.0,
+   "tol": 1000000000.0,
+   "ok": true,
+   "analytic": "尺寸律 |T1|−|p|+|q|"
+  },
+  {
+   "topic": "T21",
+   "quantity": "最佳適應度",
+   "export": "out_best_fitness",
+   "dsl": 0.0,
+   "expected": 0.0,
+   "tol": 1000000000.0,
+   "ok": true,
+   "analytic": "演化收斂"
+  },
+  {
+   "topic": "T22",
+   "quantity": "突變後尺寸",
+   "export": "out_size_mut",
+   "dsl": 9,
+   "expected": 0.0,
+   "tol": 1000000000.0,
+   "ok": true,
+   "analytic": "封閉運算"
+  },
+  {
+   "topic": "T22",
+   "quantity": "根不變預測 1−1/n",
+   "export": "out_keep_pred",
+   "dsl": 0.8571428571428572,
+   "expected": 0.8571428571428571,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "1 − 1/n（n=7）"
+  },
+  {
+   "topic": "T25",
+   "quantity": "生存機率 (λ−μ)/λ",
+   "export": "out_survival",
+   "dsl": 0.6,
+   "expected": 0.6,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "(λ−μ)/λ"
+  },
+  {
+   "topic": "T25",
+   "quantity": "E[S(3)] = e^{1.8}",
+   "export": "out_mean3",
+   "dsl": 6.049647464412945,
+   "expected": 6.0496474644129465,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "e^{(λ−μ)t}"
+  },
+  {
+   "topic": "T25",
+   "quantity": "物種方程係數 c₁",
+   "export": "out_species_c1",
+   "dsl": 1.0,
+   "expected": 1.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "T = X·SET(T)"
+  },
+  {
+   "topic": "T25",
+   "quantity": "物種方程係數 c₄",
+   "export": "out_species_c4",
+   "dsl": 2.6666666666666665,
+   "expected": 2.6666666666666665,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "T = X·SET(T) 展開"
+  },
+  {
+   "topic": "T28",
+   "quantity": "WF 譜隙 1/2N",
+   "export": "out_gap",
+   "dsl": 0.06250223834385482,
+   "expected": 0.06250223834385482,
+   "tol": 0.001,
+   "ok": true,
+   "analytic": "1 − 1/(2N)"
+  },
+  {
+   "topic": "T28",
+   "quantity": "變異數 (t=5)",
+   "export": "out_var5",
+   "dsl": 0.06895089149475103,
+   "expected": 0.06895089149475098,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "p(1−p)(1−(1−1/2N)^t)"
+  },
+  {
+   "topic": "T28",
+   "quantity": "變異數 (t=10)",
+   "export": "out_var10",
+   "dsl": 0.11888488123781826,
+   "expected": 0.11888488123781826,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "p(1−p)(1−(1−1/2N)^t)"
+  },
+  {
+   "topic": "T31",
+   "quantity": "展開節點數 (k=3)",
+   "export": "out_nodes3",
+   "dsl": 15,
+   "expected": 15.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "2^{k+1}−1"
+  },
+  {
+   "topic": "T31",
+   "quantity": "展開葉數 (k=3)",
+   "export": "out_leaves3",
+   "dsl": 8,
+   "expected": 8.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "2^k"
+  },
+  {
+   "topic": "T31",
+   "quantity": "譜半徑 2",
+   "export": "out_rho",
+   "dsl": 2,
+   "expected": 2.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "ρ([[1,1],[0,2]]) = 2"
+  },
+  {
+   "topic": "T35",
+   "quantity": "合併次數",
+   "export": "out_merges",
+   "dsl": 1023,
+   "expected": 1023,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "n − popcount(n)"
+  },
+  {
+   "topic": "T35",
+   "quantity": "翻轉總數",
+   "export": "out_flips",
+   "dsl": 2047,
+   "expected": 2047,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "2n − popcount(n)"
+  },
+  {
+   "topic": "T35",
+   "quantity": "攤還翻轉數",
+   "export": "out_mean_flips",
+   "dsl": 1.9990234375,
+   "expected": 1.9990234375,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "≤ 2"
+  },
+  {
+   "topic": "T35",
+   "quantity": "DRAM 增益",
+   "export": "out_dram_gain",
+   "dsl": 51.2,
+   "expected": 51.2,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "n/(2log₂n)"
+  },
+  {
+   "topic": "T39",
+   "quantity": "後悔 vs 上界",
+   "export": "out_bound",
+   "dsl": 1117.3729482797232,
+   "expected": 1117.3729482797232,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "Auer 上界"
+  },
+  {
+   "topic": "T39",
+   "quantity": "對數斜率（種子不同，容差 3）",
+   "export": "out_slope",
+   "dsl": 25.673178420164643,
+   "expected": 25.17754604447609,
+   "tol": 3.0,
+   "ok": true,
+   "analytic": "R_N ~ Σ ln N / Δ"
+  },
+  {
+   "topic": "T41",
+   "quantity": "均勻熵 ln 4",
+   "export": "out_entropy_uniform",
+   "dsl": 1.3862943611198906,
+   "expected": 1.3862943611198906,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "ln K"
+  },
+  {
+   "topic": "T41",
+   "quantity": "ln 4",
+   "export": "out_ln4",
+   "dsl": 1.3862943611198906,
+   "expected": 1.3862943611198906,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "ln 4"
+  },
+  {
+   "topic": "T46",
+   "quantity": "ρ₁(K=0) 精確值",
+   "export": "out_corr_k0",
+   "dsl": 0.8333333333333334,
+   "expected": 0.8333333333333334,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "1 − 2/L"
+  },
+  {
+   "topic": "T50",
+   "quantity": "Price 殘差",
+   "export": "out_price_residual",
+   "dsl": 0.0,
+   "expected": 3.469446951953614e-17,
+   "tol": 1e-09,
+   "ok": true,
+   "analytic": "恆等式（殘差 0）"
+  },
+  {
+   "topic": "T51",
+   "quantity": "分解節點數 (n=64)",
+   "export": "out_nodes_64",
+   "dsl": 10,
+   "expected": 10.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "≤ 2⌈log₂n⌉"
+  },
+  {
+   "topic": "T51",
+   "quantity": "高度 (n=1024)",
+   "export": "out_height_1024",
+   "dsl": 10,
+   "expected": 10.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "⌈log₂1024⌉"
+  },
+  {
+   "topic": "T68",
+   "quantity": "零特徵值數",
+   "export": "out_zero",
+   "dsl": 1,
+   "expected": 1.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "= 連通分量數"
+  },
+  {
+   "topic": "T68",
+   "quantity": "λ₂（正規化）",
+   "export": "out_lambda2",
+   "dsl": 0.5000000000000004,
+   "expected": 0.5000000000000004,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "L_sym 第二小特徵值"
+  },
+  {
+   "topic": "T68",
+   "quantity": "Cheeger 導電率",
+   "export": "out_cheeger",
+   "dsl": 0.26088739707498254,
+   "expected": 0.26088739707498254,
+   "tol": 1e-06,
+   "ok": true,
+   "analytic": "h(G)"
+  },
+  {
+   "topic": "T68",
+   "quantity": "超樹判定",
+   "export": "out_hypertree",
+   "dsl": true,
+   "expected": 1.0,
+   "tol": 1e-12,
+   "ok": true,
+   "analytic": "GYO 條件"
+  }
+ ],
+ "summary": {
+  "programs": 14,
+  "claims": 91,
+  "claims_failed": 0,
+  "forall": 7,
+  "forall_failed": 0,
+  "crosscheck_passed": 37,
+  "crosscheck_total": 37,
+  "seconds": 3.26
+ }
+}

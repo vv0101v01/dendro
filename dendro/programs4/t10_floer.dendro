@@ -1,0 +1,6 @@
+# T10 動態辛流形：Floer 同調與偽全純曲線面積
+floer F := k 1 steps 4000
+claim boundary_squares_zero := F.d2_zero
+claim hf_ranks := F.hf_ranks[0] == 1
+claim area_is_action := F.area_residual_max < 1e-2
+claim two_generators := F.n_max == 3

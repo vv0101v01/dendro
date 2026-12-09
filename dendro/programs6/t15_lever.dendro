@@ -1,0 +1,10 @@
+# 反演槓桿範疇化：係數槓桿 = 冪級數反解 = 逆物種
+lever L := mode lever phi exp order 10
+claim two_algorithms_agree := L.A_eq_B == true
+claim equation_residual := L.equation_residual_zero == true
+claim inverse_species := L.inverse_residual_zero == true
+claim catalan := L.first_terms[0] == "1"
+lever CL := mode lever phi catalan order 9
+claim catalan_terms := CL.first_terms[4] == "14"
+lever FS := mode lever phi fuss order 9
+claim fuss_terms := FS.first_terms[2] == "7"

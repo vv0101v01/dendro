@@ -1,0 +1,6 @@
+# T8 跨宇宙 Teichmüller 對數與 Galois 變形軌道
+teich X := p 3 prec 4 twists 5
+claim log_identity_exact := X.log_residual < 1e-12
+claim teichmuller_lifts := X.n_lifts == 2
+claim p_adic_log_converges := X.p_adic_log_ok
+claim p_adic_log_homomorphism := X.p_adic_log_additive

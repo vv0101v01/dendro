@@ -1,0 +1,7 @@
+# T2 動態遞迴結合樹：平均連結 + Lance–Williams 精確一致性
+mergetree JT := mode joint
+claim ultrametric := JT.ultrametric == true
+claim lw_exact := JT.lw_residual == 0
+claim monotone_heights := JT.monotone == true
+claim n_minus_one_merges := len(JT.merges) == 5
+claim dynamic_insert_ok := JT.dynamic_consistent == true

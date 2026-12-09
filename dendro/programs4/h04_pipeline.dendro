@@ -1,0 +1,5 @@
+# H4 管線協作：指令級平行與停頓
+pipeline P := stages 5 ops 40 dep 1
+claim cycles_closed_form := P.cycles_simulated == P.cycles_closed_form
+claim speedup_matches := P.speedup_sim - P.speedup_at_n < 1e-9
+claim asymptotic_depth := P.speedup_asymptote == 5

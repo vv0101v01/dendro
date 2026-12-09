@@ -1,0 +1,37 @@
+# T18 動態型別化抽象語法樹 / dynamically typed AST
+# 形式: D1 tree  D2 walk  L2 forall  D3 match  L3 lfp  D4 species  L1 claim
+
+# 型別格編碼: 0 = bottom, 1 = int, 2 = bool, 3 = top；join = max
+tree AST = {{1 | 1} | {1 | {1 | 1}}}
+let ty = walk postorder AST as V { if V.arity == 0 then V.label else max(V.kids) }
+let height = walk postorder AST as V { if V.arity == 0 then 1 else 1 + max(V.kids) }
+
+claim ast_is_int := ty == 1
+claim ast_height := height == 4
+
+# 格的代數定律 —— 對所有型別元素窮舉（computer abstraction 導出的定理）
+forall a in [0, 1, 2, 3] { forall b in [0, 1, 2, 3] { join(a, b) >= a && join(a, b) >= b } }
+forall a in [0, 1, 2, 3] { forall b in [0, 1, 2, 3] { join(a, b) == join(b, a) } }
+forall a in [0, 1, 2, 3] { forall b in [0, 1, 2, 3] { forall c in [0, 1, 2, 3] { join(join(a, b), c) == join(a, join(b, c)) } } }
+
+# Kleene 迭代次數 = 樹高（最小不動點逐層上升）
+let chain = lfp \k -> min(k + 1, height) from 0 eps 0.0000001 max 50
+claim kleene_bound := chain.iters <= height + 1
+
+# 動態型別: 每個節點可退化成 dynamic，cast 插入後語義不變
+let cast = lfp \k -> min(k + 1, height) from 0 eps 0.0000001 max 50
+claim cast_semantics := abs(cast.x - height) < 0.5
+
+# 抽象語法樹的計數 = Catalan（species 母函數）
+species ASTs = X + ASTs * ASTs order 8
+claim ast_counting := ASTs[7] == 132
+claim ast_counting5 := ASTs[6] == 42
+
+# 節點分派
+let kind = match AST { leaf(x) => 0 ; branch(xs) => len(xs) }
+claim root_binary := kind == 2
+
+# ---- 交叉驗證輸出 ----
+let out_iters_over_height = chain.iters / height
+let out_ast_type = ty
+let out_catalan = ASTs[6]

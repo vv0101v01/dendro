@@ -1,0 +1,10 @@
+# 鏈 B 第二段：定理 B1 → 定理 B2（演化：失真可加 ⇒ 封閉解）→ 演算法 B2（反解維度）
+theorem T4 := mode cert id=B2
+algo G4 := mode apply id=B2
+claim closed_form := G4.closed_form_always == true
+claim certified_sound := G4.certified_implies_recall_1 == true
+claim certified_upper_interval := G4.certified_is_upper_interval == true
+claim minimal_dim := G4.min_s_for_full_recall == 2
+claim dim_le_total := G4.min_s_for_full_recall < 3
+claim curve_partial := G4.curve[0].recall == 0.5
+claim curve_full := G4.curve[1].recall == 1.0

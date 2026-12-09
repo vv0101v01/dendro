@@ -1,0 +1,6 @@
+# T14 域擴展函子高階學習核
+metaop F := mode functor
+claim kernel_invariant := F.kernel_invariant == true
+claim alpha_covariant := F.alpha_equal == true
+claim iso_residual_zero := F.prediction_residual_iso == "0"
+claim noniso_gap := F.prediction_residual_noniso != "0"

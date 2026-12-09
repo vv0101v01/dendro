@@ -1,0 +1,12 @@
+# 鏈 A 第一段：現象（誤差×γ→1/2）→ 定理 A1（一階律）→ 演算法 A1（免積分預測）
+theorem T1 := mode cert id=A1
+algo G1 := mode apply id=A1
+claim sup_law := T1.cert.sup_matches == true
+claim location_law := T1.cert.location_matches == true
+claim residual_order := G1.residual_order_2 == true
+claim gamma40_window := G1.sup_times_gamma[0] > 0.48
+claim gamma40_upper := G1.sup_times_gamma[0] < 0.55
+claim gamma640_window := G1.sup_times_gamma[2] < 0.51
+claim location_near := G1.located_at[2] < 18.5
+claim location_theory := G1.theory_location[2] > 17.5
+claim law_holds := T1.cert.sup_matches == G1.sup_matches

@@ -1,0 +1,7 @@
+# T9 算子群與拉格朗日力並行訓練
+metaop G := mode group
+claim loss_invariant := G.group_invariant == true
+claim noether_zero := G.noether_zero == true
+claim orbit_average_zero := G.orbit_avg_noether_zero == true
+claim gradient_verified := G.grad_inner_product_match == true
+claim parallel_equals_serial := G.grad_ratio_orbit_vs_full > 0.999 && G.grad_ratio_orbit_vs_full < 1.001

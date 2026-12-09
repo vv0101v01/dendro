@@ -1,0 +1,6 @@
+# T13 知識投映不變量跨系統守恆
+metaindex V := mode projection
+claim invariants_conserved := V.invariants_conserved == true
+claim charpoly_equal := V.iso_charpoly_equal == true
+claim spanning_trees := V.A.spanning_trees == "72"
+claim perturbation_detected := V.pert_charpoly_changed == true

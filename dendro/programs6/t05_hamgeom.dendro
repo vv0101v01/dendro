@@ -1,0 +1,7 @@
+# T5 哈密頓幾何類結構同構泛化
+metaop H := mode isomorphism
+claim shears_are_symplectic := H.sp_check.shear_k6.symplectic == true
+claim fib_is_symplectic := H.sp_check.fib.symplectic == true
+claim nonunit_det_rejected := H.sp_check.half.symplectic == false
+claim symplectic_beats_explicit := H.drift_ratio < 0.1
+claim inverted_pendulum := H.linear_inverted.omega_sq == "-1"

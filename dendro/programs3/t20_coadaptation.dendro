@@ -1,0 +1,34 @@
+# T20 動態基因共適應複合體 / dynamic gene co-adaptation complexes
+# 形式: L1 claim  L5 temporal  H2 energy  H3 tile
+
+let A1 = [[0.8, 0.6], [0.2, 0.5]]
+let A2 = [[0.7, 0.9], [0.1, 0.4]]
+let A = [[0.8, 0.6, 0, 0], [0.2, 0.5, 0, 0], [0, 0, 0.7, 0.9], [0, 0, 0.1, 0.4]]
+let Ac = [[0.8, 1.0, 0, 0], [0.6, 0.5, 0, 0], [0, 0, 0.7, 0.9], [0, 0, 0.1, 0.4]]
+
+# Perron-Frobenius 單調性: 逐元素非負的耦合只會放大譜半徑
+claim perron_monotone := rho(Ac) >= rho(A) - 1e-12
+claim perron_bound := rho(A) >= max(rho(A1), rho(A2)) - 1e-12
+claim modules_grow := max(map(real, eig(A))) > 0.5
+
+# 非正規性: kappa 大 => 微小耦合被放大
+let N2 = [[-1, 100], [0, -2]]
+claim non_normal_gain := kappa(N2, -2) > 50
+
+# L5: 耦合後的共適應動力學 x' = Ac x 仍收斂（譜橫坐標 < 0 的必要條件）
+temporal coupled_grows := steps 20 from [1.0, 0.0, 1.0, 0.0] by (\x -> [0.8 * x[0] + 1.0 * x[1], 0.6 * x[0] + 0.5 * x[1], 0.7 * x[2] + 0.9 * x[3], 0.1 * x[2] + 0.4 * x[3]]) check eventually (\x -> norm2(x) > 10)
+claim grows_holds := coupled_grows.holds
+
+# H2 / H3: 共適應掃描的能量與記憶體成本
+tile scan_tile n=512 block=32 model=matmul cache=32768 { }
+energy scan_cost cap=1e-5 freq=2.5e9 { let r = rho(Ac) }
+claim tile_helps := scan_tile.traffic_gain > 1
+claim energy_ok := scan_cost.cap_ok
+
+# ---- 交叉驗證輸出 ----
+let out_rho_merged = rho(Ac)
+let out_rho_base = rho(A)
+let out_kappa = kappa(N2, -2)
+let out_kappa_analytic = 100.005
+let out_traffic_gain = scan_tile.traffic_gain
+let out_tile_energy_ratio = scan_tile.energy_untiled_j / scan_tile.energy_tiled_j

@@ -1,0 +1,12 @@
+# 全鏈總檢：六條新定理全部成立，且規範形式雜湊互異
+theorem S := mode sweep
+theorem ST1 := mode stmt id=A1
+theorem ST2 := mode stmt id=C2
+claim all_hold := S.all_hold == true
+claim a1_flag := S.flags.A1 == true
+claim c2_flag := S.flags.C2 == true
+claim distinct_hashes := ST1.hash != ST2.hash
+claim a1_decider := ST1.decide == "order"
+claim c2_decider := ST2.decide == "poly_identity"
+nf D := mode dedupe
+claim legacy_still_16 := D.distinct == 16

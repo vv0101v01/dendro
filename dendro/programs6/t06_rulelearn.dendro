@@ -1,0 +1,6 @@
+# T6 規則神經學習與程序通用化
+coverage R := mode program p 11
+claim version_space_shrinks := R.version_space_sizes[0] == 11
+claim unique_after_two := R.version_space_sizes[1] == 1
+claim all_targets_identifiable := R.unique_fraction > 0.999999
+claim generalises := R.held_out_accuracy > 0.999999

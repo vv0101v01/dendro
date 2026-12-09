@@ -1,0 +1,33 @@
+# T41 動態族群多樣性熵 / dynamic population diversity entropy
+# 形式: D9 evolve  L1 claim  D2 walk  L2 forall
+
+# 中性演化: 熵與有效型別數不增（Jensen 不等式）
+evolve neutral pop=20 gens=18 seed=9 rate=0.5 elite=0 select=roulette mutate=subtree cross=subtree {
+  fitness = \t -> 0 - size(t)
+}
+claim neutral_runs := neutral.generations == 18
+claim H_max_bound := neutral.diversity_entropy[0] <= log(20) + 1e-9
+
+# 熵的定義檢查: 均勻分布的熵 = ln K
+claim entropy_uniform := abs(entropy([1, 1, 1, 1]) - log(4)) < 1e-12
+claim entropy_single := abs(entropy([7])) < 1e-12 && abs(entropy([1, 1, 1]) - log(3)) < 1e-12
+
+# 有效型別數 exp(H) <= 族群大小
+claim effective_types := exp(neutral.diversity_entropy[0]) <= 20.000001
+
+# D2: 樹族群的結構多樣性（尺寸分布）
+tree A = {1 | {2 | 3}}
+tree B = {{4 | 5} | 6}
+let sa = walk postorder A as V { if V.arity == 0 then 1 else 1 + sum(V.kids) }
+let sb = walk postorder B as V { if V.arity == 0 then 1 else 1 + sum(V.kids) }
+claim same_size := sa == sb
+
+# L2: 對所有族群大小，均勻分布的熵 = ln K（單調性）
+forall k in [4, 8, 16] { entropy(map(sin, range(k))) <= log(k) + 1e-9 }
+
+# ---- 交叉驗證輸出 ----
+let out_H0 = neutral.diversity_entropy[0]
+let out_H_final = neutral.diversity_entropy[17]
+let out_entropy_uniform = entropy([1, 1, 1, 1])
+let out_ln4 = log(4)
+let out_unique_end = neutral.unique_fraction[17]

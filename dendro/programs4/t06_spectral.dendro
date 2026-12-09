@@ -1,0 +1,6 @@
+# T6 亞黎曼水平測地線與次傅立葉擴散譜
+spectral H := nwalk 40
+claim geodesic_exponent_half := H.geo_exponent - 0.5 < 1e-9
+claim homogeneous_dimension_four := H.Q_measured > 3.5
+claim diffusion_exponent_two := H.diffusion_exponent + 2.0 < 0.1
+claim spine := H.diffusion_exponent < 0

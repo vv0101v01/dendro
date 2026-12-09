@@ -1,0 +1,39 @@
+# T17 動態子樹神經編碼與線性化融合 / dynamic subtree encoding & linearisation fusion
+# 形式: D1 tree  D2 walk  D3 match  L1 claim
+
+tree T = {10 | 20 | {30 | 40 | 50}}
+let W = [[0.5, 0.1], [0.0, 0.4]]
+
+# 遞歸編碼 h(v) = a_v + W * sum_k h(k)，後序 walk 一次算完整棵樹
+let enc = walk postorder T as V { if V.arity == 0 then [V.label, 0] else matmul(W, reduce(add, V.kids, [0, 0])) }
+
+# 路徑乘積展開式 h(root) = sum_v (prod W) a_v  ——  手算對照
+let h40 = [40, 0]
+let h50 = [50, 0]
+let h30 = matmul(W, add([30, 0], add(h40, h50)))
+let h20 = [20, 0]
+let h10 = matmul(W, add(h30, add([10, 0], h20)))
+claim path_sum_theorem := norm2(sub(h10, enc)) < 1e-12
+
+# 線性化: d h_root / d a_leaf = 沿路徑的 W 乘積 = W^depth
+let eps = 0.000001
+tree T2 = {10 | 20 | {30 | 40 + eps | 50}}
+let enc2 = walk postorder T2 as V { if V.arity == 0 then [V.label, 0] else matmul(W, reduce(add, V.kids, [0, 0])) }
+let W2 = mm(W, W)
+let jac = scale(sub(enc2, enc), 1 / eps)
+claim jacobian_theorem := norm2(sub(jac, [W2[0][0], W2[1][0]])) < 0.0001
+
+# 融合算子不可交換的缺陷 = 交換子
+let W1 = [[0.3, 0.7], [0.2, 0.5]]
+let defect = normfro(sub(mm(W1, W), mm(W, W1)))
+claim fusion_defect_positive := defect > 0.05
+
+# 結構統計（match 分派葉/枝）
+let arity = match T { leaf(x) => 0 ; branch(xs) => len(xs) }
+let leaves = walk postorder T as V { 1 + sum(V.kids) }
+claim tree_stats := arity == 3 && leaves == 7
+
+# ---- 交叉驗證輸出 ----
+let out_path_sum_err = norm2(sub(h10, enc))
+let out_jac_err = norm2(sub(jac, [W2[0][0], W2[1][0]]))
+let out_fusion_defect = defect

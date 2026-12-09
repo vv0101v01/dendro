@@ -1,0 +1,31 @@
+# T51 動態線段樹 / dynamic segment tree (range query + point update)
+# 形式: L1 claim  H3 tile  H2 energy  L2 forall  D1 tree
+
+tree SEG = {{1 | 2} | {{3 | 4} | {5 | 6}}}
+claim seg_nodes := size(SEG) == 11
+
+# 定理: 任意區間分解為至多 2*ceil(log2 n) 個標準節點
+claim bound_64 := qnodes(64) <= 2 * segheight(64)
+claim bound_1024 := qnodes(1024) <= 2 * segheight(1024)
+claim height_1024 := segheight(1024) == 10
+
+# H3: 線段樹把「每次重建 O(n)」換成 O(log n)
+tile qtile n=1024 block=1 model=update cache=32768 { }
+claim dram_gain := qtile.traffic_gain > 40
+claim traffic_model := qtile.model == "update"
+claim fits := qtile.fits_cache
+
+# H2: 功效能 —— 一次區間查詢只碰 O(log n) 個節點
+energy query_cost cap=1e-5 freq=2.5e9 volt=0.75 { let q = sum([1, 2, 3]) }
+claim budget_ok := query_cost.cap_ok
+claim ops_per_joule := query_cost.ops_per_joule > 0
+
+# L2: 對所有規模，分解節點數不超過 2 log2 n
+forall n in [8, 32, 128, 512] { qnodes(n) <= 2 * segheight(n) }
+
+# ---- 交叉驗證輸出 ----
+let out_nodes_64 = qnodes(64)
+let out_bound_64 = 2 * segheight(64)
+let out_height_1024 = segheight(1024)
+let out_dram_gain = qtile.traffic_gain
+let out_energy_j = query_cost.energy_j

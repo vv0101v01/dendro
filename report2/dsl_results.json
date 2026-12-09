@@ -1,0 +1,1437 @@
+{
+ "programs": [
+  {
+   "topic": "T16",
+   "program": "t16_consistency.dendro",
+   "seconds": 0.0018870019998757925,
+   "lines": 37,
+   "claims": [
+    {
+     "name": "consistent_diamond",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "inconsistent_diamond",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "defect_bound",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "defect_ratio",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "spectral_agreement",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "consistency_strictly_stronger",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [
+    {
+     "holds": true,
+     "n": 3,
+     "witness": null
+    }
+   ],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [],
+   "certificates": []
+  },
+  {
+   "topic": "T17",
+   "program": "t17_subtree.dendro",
+   "seconds": 0.0014638060001743725,
+   "lines": 40,
+   "claims": [
+    {
+     "name": "path_sum_theorem",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "jacobian_theorem",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "fusion_defect_positive",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "tree_stats",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [],
+   "certificates": []
+  },
+  {
+   "topic": "T18",
+   "program": "t18_typed_ast.dendro",
+   "seconds": 0.002487809999820456,
+   "lines": 38,
+   "claims": [
+    {
+     "name": "ast_is_int",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "ast_height",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "kleene_bound",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "cast_semantics",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "ast_counting",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "ast_counting5",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "root_binary",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [
+    {
+     "holds": true,
+     "n": 4,
+     "witness": null
+    },
+    {
+     "holds": true,
+     "n": 4,
+     "witness": null
+    },
+    {
+     "holds": true,
+     "n": 4,
+     "witness": null
+    }
+   ],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [
+    {
+     "iters": 5,
+     "contraction": 0.0,
+     "a_posteriori_bound": 0.0
+    },
+    {
+     "iters": 5,
+     "contraction": 0.0,
+     "a_posteriori_bound": 0.0
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "topic": "T19",
+   "program": "t19_spectral.dendro",
+   "seconds": 0.02511179599969182,
+   "lines": 29,
+   "claims": [
+    {
+     "name": "gelfand",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "branching_resolvent",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "contraction_equals_b_rho",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "divergent_branching",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [],
+   "kernels": [
+    {
+     "kind": "kernel",
+     "plan": {
+      "threads": 4,
+      "lanes": 8,
+      "dtype": "f32"
+     },
+     "speedup": 1.1228980109321218,
+     "energy_estimate_nJ": 0.1392,
+     "energy_model": "1.5 pJ/FMA + 0.9 pJ/byte DRAM (Horowitz 2014)",
+     "agree": true
+    }
+   ],
+   "orbits": [
+    {
+     "steps": 16,
+     "rate": -0.38613547057966774,
+     "final": [
+      [
+       -0.00015830804546276006,
+       -0.00014843658910301003,
+       -0.0002509947076899901
+      ],
+      [
+       0.00026327838308907005,
+       0.00024689446456874003,
+       0.0004174861854305801
+      ],
+      [
+       0.0008710821481363203,
+       0.0008169174822235802,
+       0.0013812549957941305
+      ]
+     ]
+    }
+   ],
+   "lfps": [
+    {
+     "iters": 30,
+     "contraction": 0.34039316285020826,
+     "a_posteriori_bound": 1.86278528396615e-14
+    },
+    {
+     "iters": 25,
+     "contraction": 1.3626977670019136,
+     "a_posteriori_bound": "inf"
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "topic": "T20",
+   "program": "t20_robust.dendro",
+   "seconds": 0.0027877590000571217,
+   "lines": 33,
+   "claims": [
+    {
+     "name": "rotation_is_normal",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "rotation_abscissa",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "certified_disc",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "kappa_slow",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "kappa_fast",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "distance_to_instability",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "robust_stable",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "robust_lost",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [
+    {
+     "holds": true,
+     "n": 3,
+     "witness": null
+    }
+   ],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [],
+   "certificates": [
+    {
+     "kind": "robust",
+     "rho": 1.0,
+     "abscissa": 0.0,
+     "normal": true,
+     "certified_bound": 1.1,
+     "stability_radius": 0.0,
+     "uncertainty_radius": 0.1
+    },
+    {
+     "kind": "robust",
+     "rho": 3.0,
+     "abscissa": -0.5000000000000001,
+     "normal": false,
+     "certified_bound": 3.4,
+     "stability_radius": 0.5000000000000001,
+     "uncertainty_radius": 0.4
+    },
+    {
+     "kind": "robust",
+     "rho": 3.0,
+     "abscissa": -0.5000000000000001,
+     "normal": false,
+     "certified_bound": 3.6,
+     "stability_radius": 0.5000000000000001,
+     "uncertainty_radius": 0.6
+    }
+   ]
+  },
+  {
+   "topic": "T21",
+   "program": "t21_pedigree.dendro",
+   "seconds": 0.0015497760000471317,
+   "lines": 37,
+   "claims": [
+    {
+     "name": "nilpotent_iterations",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "henderson_identity",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "A_symmetric",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "inbreeding",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "half_sib_free",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "mating_associative",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "sparsity_contrast",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "dense_A",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [
+    {
+     "iters": 4,
+     "contraction": 0.0,
+     "a_posteriori_bound": 0.0
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "topic": "T22",
+   "program": "t22_species.dendro",
+   "seconds": 0.007230611000068166,
+   "lines": 35,
+   "claims": [
+    {
+     "name": "plane_trees",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "motzkin",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "binary_plane",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "singularity_radius",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "lagrange_constant",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "growth_ratio",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [
+    {
+     "holds": true,
+     "n": 8,
+     "witness": null
+    }
+   ],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [],
+   "certificates": []
+  },
+  {
+   "topic": "T23",
+   "program": "t23_branch_size.dendro",
+   "seconds": 0.0015920920000098704,
+   "lines": 31,
+   "claims": [
+    {
+     "name": "total_clades",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "power_law_tail",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "log_singularity",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "subtree_root",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [
+    {
+     "holds": true,
+     "n": 5,
+     "witness": null
+    }
+   ],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [],
+   "certificates": []
+  },
+  {
+   "topic": "T24",
+   "program": "t24_limit_tree.dendro",
+   "seconds": 0.024107791000005818,
+   "lines": 32,
+   "claims": [
+    {
+     "name": "yaglom_30",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "yaglom_120",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "clade_normalised",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "clade_tail",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "labeled_rooted",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "limit_tree_shape",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [
+    {
+     "holds": true,
+     "n": 4,
+     "witness": null
+    }
+   ],
+   "kernels": [],
+   "orbits": [],
+   "lfps": [],
+   "certificates": []
+  },
+  {
+   "topic": "T25",
+   "program": "t25_orbits.dendro",
+   "seconds": 0.02527454100027171,
+   "lines": 40,
+   "claims": [
+    {
+     "name": "orbit_evolutionary",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "orbit_singularity",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "orbit_frontier",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "orbit_manifold",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "orbit_augmented",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "arborescence_3",
+     "holds": true,
+     "value": true
+    },
+    {
+     "name": "arborescence_4",
+     "holds": true,
+     "value": true
+    }
+   ],
+   "forall": [],
+   "kernels": [
+    {
+     "kind": "kernel",
+     "plan": {
+      "threads": 4,
+      "lanes": 4,
+      "dtype": "f64"
+     },
+     "speedup": 1.1132789667038605,
+     "energy_estimate_nJ": 0.1744,
+     "energy_model": "3.7 pJ/FMA + 0.9 pJ/byte DRAM (Horowitz 2014)",
+     "agree": true
+    }
+   ],
+   "orbits": [
+    {
+     "steps": 40,
+     "rate": -0.22314355131420965,
+     "final": 0.00013292279957849188
+    },
+    {
+     "steps": 19,
+     "rate": 0.03771007977139516,
+     "final": 1.0000000000000002
+    },
+    {
+     "steps": 30,
+     "rate": 0.08893717828750707,
+     "final": 8128.5495013815635
+    },
+    {
+     "steps": 40,
+     "rate": -1.02912181574126,
+     "final": [
+      9.094947017729283e-16,
+      700.0376965910685
+     ]
+    },
+    {
+     "steps": 2000,
+     "rate": 2.392830647360715e-06,
+     "final": 0.5898983516582218
+    }
+   ],
+   "lfps": [],
+   "certificates": []
+  }
+ ],
+ "crosscheck": [
+  {
+   "topic": "T16",
+   "quantity": "diamond defect (bad net)",
+   "dsl": 0.1,
+   "python": 0.1,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "||F-G||_F"
+  },
+  {
+   "topic": "T16",
+   "quantity": "defect / bound ratio",
+   "dsl": 0.4838206248226145,
+   "python": 0.4838206248226145,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "delta / (||R|| ||F-G||) <= 1"
+  },
+  {
+   "topic": "T17",
+   "quantity": "path-sum error",
+   "dsl": 0.0,
+   "python": 0.0,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "h(root) = sum_v (prod W) a_v"
+  },
+  {
+   "topic": "T17",
+   "quantity": "jacobian error",
+   "dsl": 6.311893230304122e-10,
+   "python": 0.0,
+   "abs_diff": 6.311893230304122e-10,
+   "tolerance": 1e-05,
+   "agree": true,
+   "analytic": "d h / d a_leaf = W^depth"
+  },
+  {
+   "topic": "T18",
+   "quantity": "iterations / AST height",
+   "dsl": 1.25,
+   "python": 1.25,
+   "abs_diff": 0.0,
+   "tolerance": 0.3,
+   "agree": true,
+   "analytic": "kleene depth = height"
+  },
+  {
+   "topic": "T19",
+   "quantity": "spectral radius",
+   "dsl": 0.6813488950823197,
+   "python": 0.6813488950823197,
+   "abs_diff": 0.0,
+   "tolerance": 1e-09,
+   "agree": true,
+   "analytic": "rho(A)"
+  },
+  {
+   "topic": "T19",
+   "quantity": "gelfand gap",
+   "dsl": 0.0024546941325749305,
+   "python": 0.002331345879857616,
+   "abs_diff": 0.00012334825271731464,
+   "tolerance": 0.01,
+   "agree": true,
+   "analytic": "rho = lim ||A^k||^{1/k}"
+  },
+  {
+   "topic": "T19",
+   "quantity": "lfp contraction (b*rho)",
+   "dsl": 0.34039316285020826,
+   "python": 0.34057584210728786,
+   "abs_diff": 0.00018267925707959876,
+   "tolerance": 0.02,
+   "agree": true,
+   "analytic": "0.5 * rho"
+  },
+  {
+   "topic": "T20",
+   "quantity": "distance to instability",
+   "dsl": 0.04842742776412873,
+   "python": 0.04842742776412872,
+   "abs_diff": 6.938893903907228e-18,
+   "tolerance": 1e-09,
+   "agree": true,
+   "analytic": "|Re lam| |y^T x|"
+  },
+  {
+   "topic": "T20",
+   "quantity": "eigenvalue condition",
+   "dsl": 100.00499987500625,
+   "python": 100.00499987500625,
+   "abs_diff": 0.0,
+   "tolerance": 1e-06,
+   "agree": true,
+   "analytic": "1/|y^T x|"
+  },
+  {
+   "topic": "T21",
+   "quantity": "Henderson residual",
+   "dsl": 0.0,
+   "python": 0.0,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "A = T D T^T"
+  },
+  {
+   "topic": "T21",
+   "quantity": "inbreeding F",
+   "dsl": 0.25,
+   "python": 0.25,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "1/4 (full sibs)"
+  },
+  {
+   "topic": "T22",
+   "quantity": "singularity radius",
+   "dsl": 0.25,
+   "python": 0.25,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "rho = 1/4"
+  },
+  {
+   "topic": "T22",
+   "quantity": "lagrange constant error",
+   "dsl": 0.0031576675323907732,
+   "python": 0.003157672,
+   "abs_diff": 4.467609226576491e-09,
+   "tolerance": 0.0001,
+   "agree": true,
+   "analytic": "C = 1/sqrt(pi)"
+  },
+  {
+   "topic": "T23",
+   "quantity": "branch-size tail slope",
+   "dsl": -1.963878921362675,
+   "python": -1.96387892,
+   "abs_diff": 1.3626750838824364e-09,
+   "tolerance": 0.05,
+   "agree": true,
+   "analytic": "-2"
+  },
+  {
+   "topic": "T23",
+   "quantity": "clade count total",
+   "dsl": 45.95744680851064,
+   "python": 45.9574468085,
+   "abs_diff": 1.06368247543287e-11,
+   "tolerance": 1e-06,
+   "agree": true,
+   "analytic": "n-2"
+  },
+  {
+   "topic": "T24",
+   "quantity": "yaglom constant n*P(alive)",
+   "dsl": 2.835335454615473,
+   "python": 2.83533545,
+   "abs_diff": 4.615472892766093e-09,
+   "tolerance": 1e-06,
+   "agree": true,
+   "analytic": "2/sigma^2 = 3"
+  },
+  {
+   "topic": "T24",
+   "quantity": "clade law value",
+   "dsl": 0.3333333333333333,
+   "python": 0.3333333333333333,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "agree": true,
+   "analytic": "2/(k(k+1))"
+  },
+  {
+   "topic": "T25",
+   "quantity": "LD rate gap",
+   "dsl": 5.551115123125783e-17,
+   "python": 0.0,
+   "abs_diff": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "agree": true,
+   "analytic": "log(1-r)"
+  },
+  {
+   "topic": "T25",
+   "quantity": "manifold slope gap",
+   "dsl": 0.0004976014398980766,
+   "python": 0.0004976014,
+   "abs_diff": 3.989807659601774e-11,
+   "tolerance": 0.0001,
+   "agree": true,
+   "analytic": "log(lam_s/lam_u)"
+  },
+  {
+   "topic": "T25",
+   "quantity": "lyapunov (delay embedding)",
+   "dsl": 0.3585074366654309,
+   "python": 0.354919560396,
+   "abs_diff": 0.003587876269430912,
+   "tolerance": 0.02,
+   "agree": true,
+   "analytic": "delay embedding preserves lambda"
+  }
+ ],
+ "totals": {
+  "programs": 10,
+  "claims": 60,
+  "claims_failed": 0,
+  "forall": 8,
+  "forall_failed": 0,
+  "crosscheck": 21,
+  "crosscheck_agreed": 21,
+  "seconds": 0.09349298400002226
+ },
+ "python_track": {
+  "t16": {
+   "trials": 120,
+   "max_ratio": 0.8622548370247874,
+   "tight_ratio": 1.0,
+   "mean_ratio": 0.5744264729155498,
+   "eps_grid": [
+    0.001,
+    0.002,
+    0.004,
+    0.008,
+    0.016,
+    0.032,
+    0.064,
+    0.128,
+    0.256,
+    0.512,
+    1.024
+   ],
+   "defects": [
+    0.0004469458574827515,
+    0.0008933585980467095,
+    0.001784598866009985,
+    0.0035608372796320327,
+    0.007089132166451135,
+    0.014055239947541908,
+    0.027674940021174207,
+    0.054056811332225806,
+    0.10668987957567744,
+    0.24975549092839394,
+    8.535732658570547
+   ],
+   "loglog_slope": 0.992802423829421,
+   "commutator_norm": 0.4472135954999579,
+   "functional_lipschitz_ratio": 0.928321901213582,
+   "theorem": "delta <= ||R|| ||F-G|| ||R'||, attained; delta(eps) = O(eps)"
+  },
+  "t17": {
+   "nodes": 17,
+   "dim": 4,
+   "height": 5,
+   "err_path_sum": 1.066334393690002e-15,
+   "err_jacobian": 3.889586985827975e-10,
+   "jac_spec_minus_bound": 0.0,
+   "fusion_commutator": 2.135307515994108,
+   "err_dynamic_path_sum": 1.1102230246251565e-15,
+   "theorem": "h(root) = sum_v (prod W) a_v ; dh/da_leaf = prod W along path"
+  },
+  "t18": {
+   "trials": 200,
+   "max_iters_over_height": 1.0,
+   "well_typed": 56,
+   "ill_typed": 144,
+   "silently_typed_without_checks": 144,
+   "caught_by_dynamic_checks": 111,
+   "cast_mismatches": 0,
+   "mutants": 10,
+   "mutants_detected": 10,
+   "detection_rate": 1.0,
+   "theorem": "kleene iterations <= AST height; casts preserve values"
+  },
+  "t19": {
+   "rho_true": 1.3,
+   "rho_gelfand_k30": 1.3256563406814128,
+   "gelfand_error": 0.02565634068141276,
+   "gelfand_predicted_C_over_k": 1.327375133039365,
+   "gelfand_pred_error": 0.001718792357952248,
+   "cauchy_C": 1.868571630526652,
+   "branch_growth": 0.9392823302799358,
+   "branch_pred": 0.9555114450274363,
+   "branch_growth_error": 0.01622911474750055,
+   "jsr_lower": 1.2000000000000002,
+   "jsr_upper": 2.0286923850462952,
+   "jsr_width": 0.828692385046295,
+   "theorem": "rho = lim ||A^k||^(1/k); branching gain grows like b*rho"
+  },
+  "t20": {
+   "normal_ratio": 0.8296726426923917,
+   "normal_bound": 1.0,
+   "nonnormal_ratio": 37.317791605325496,
+   "cond_V_fro": 10002.000000000002,
+   "kappa_2x2": [
+    {
+     "lambda": -1.0,
+     "kappa": 100.00499987500625
+    },
+    {
+     "lambda": -2.0,
+     "kappa": 100.00499987500625
+    }
+   ],
+   "dist_to_instability": 0.04842742776412872,
+   "instability_table": [
+    {
+     "damping": 0.02,
+     "kappa": 10.085847347767562,
+     "r_star_predicted": 0.0019829766712091755,
+     "r_star_measured": 0.0020689946219405496,
+     "rel_error": 0.04337819601222151
+    },
+    {
+     "damping": 0.005,
+     "kappa": 9.76823543178686,
+     "r_star_predicted": 0.0005118631747684521,
+     "r_star_measured": 0.0005172418334978546,
+     "rel_error": 0.01050800095520765
+    },
+    {
+     "damping": 0.001,
+     "kappa": 9.686814909345799,
+     "r_star_predicted": 0.0001032331069973582,
+     "r_star_measured": 0.00010344827949434999,
+     "rel_error": 0.0020843361519409815
+    }
+   ],
+   "convergence_slope": 1.013059888948772,
+   "eigen_rows": [
+    {
+     "lambda": -3.0,
+     "kappa": 2.0493901531919194,
+     "c": 0.4879500364742666
+    },
+    {
+     "lambda": -1.0,
+     "kappa": 11.357816691600547,
+     "c": -0.08804509063256238
+    },
+    {
+     "lambda": -0.5000000000000001,
+     "kappa": 10.324727599312249,
+     "c": 0.09685485552825743
+    }
+   ],
+   "persistent_modes": [
+    [
+     0.0,
+     0
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.2,
+     0
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     0.9,
+     1
+    ],
+    [
+     1.0,
+     2
+    ],
+    [
+     1.2,
+     2
+    ]
+   ],
+   "theorem": "Bauer-Fike disc bound sharp for normal A; r* = |Re lam|/||y^H x||"
+  },
+  "t21": {
+   "individuals": 9,
+   "T_iters": 4,
+   "TDT_vs_A": 0.0,
+   "nnz_A": 59,
+   "nnz_Ainv": 33,
+   "monoid_assoc_defect": 1.1102230246251565e-16,
+   "theorem": "A = T D T^T with T = (I-P/2)^{-1} = lfp; mating ops associative"
+  },
+  "t22": {
+   "catalan": [
+    1,
+    1,
+    2,
+    5,
+    14,
+    42,
+    132,
+    429,
+    1430,
+    4862,
+    16796
+   ],
+   "plane_trees": [
+    0,
+    1,
+    1,
+    2,
+    5,
+    14,
+    42,
+    132,
+    429,
+    1430,
+    4862
+   ],
+   "motzkin": [
+    0,
+    1,
+    1,
+    2,
+    4,
+    9,
+    21,
+    51,
+    127,
+    323,
+    835
+   ],
+   "B_star": {
+    "re": 2.0,
+    "im": 0.0
+   },
+   "rho_from_companion": {
+    "re": 0.25,
+    "im": 0.0
+   },
+   "one_over_rho_empirical": 3.9701492537313436,
+   "C_estimate_n200": 0.5610319160153655,
+   "C_exact": 0.5641895835477563,
+   "C_relative_error": 0.005596819977665345,
+   "theorem": "a_n ~ n^{-3/2} rho^{-n}/sqrt(pi), rho = S*(1-S*) = 1/4"
+  },
+  "t23": {
+   "n": 48,
+   "reps": 300,
+   "sup_rel_dev_from_2n_over_k(k+1)": 0.11388888888888886,
+   "mean_total_clades": 95.0,
+   "expected_edges_2n-1": 95,
+   "gf_closed_vs_sum": 0.04260117074824166,
+   "tail_exponent": -1.9393223976115155,
+   "empirical_counts": [
+    48.0,
+    16.0,
+    8.123333333333333,
+    4.833333333333333,
+    3.1533333333333333,
+    2.28,
+    1.7566666666666666,
+    1.36
+   ],
+   "predicted_counts": [
+    0.0,
+    16.0,
+    8.0,
+    4.8,
+    3.2,
+    2.2857142857142856,
+    1.7142857142857142,
+    1.3333333333333333
+   ],
+   "theorem": "E[#clades size k] = 2n/(k(k+1)); B_n(z) has log singularity at 1"
+  },
+  "t24": {
+   "sigma2": 0.6666666666666666,
+   "sup_dist_exp_limit": 0.09561852407770521,
+   "scaling_table": [
+    {
+     "n": 30,
+     "x": 0.25,
+     "P(Z_n/n>x|alive)": 0.5679850768187199,
+     "exp(-2x/sigma2)": 0.4723665527410147
+    },
+    {
+     "n": 30,
+     "x": 0.5,
+     "P(Z_n/n>x|alive)": 0.267413171133107,
+     "exp(-2x/sigma2)": 0.22313016014842982
+    },
+    {
+     "n": 30,
+     "x": 1.0,
+     "P(Z_n/n>x|alive)": 0.0615269749573942,
+     "exp(-2x/sigma2)": 0.049787068367863944
+    },
+    {
+     "n": 30,
+     "x": 2.0,
+     "P(Z_n/n>x|alive)": 0.002962376861822877,
+     "exp(-2x/sigma2)": 0.0024787521766663585
+    },
+    {
+     "n": 60,
+     "x": 0.25,
+     "P(Z_n/n>x|alive)": 0.5129728906156036,
+     "exp(-2x/sigma2)": 0.4723665527410147
+    },
+    {
+     "n": 60,
+     "x": 0.5,
+     "P(Z_n/n>x|alive)": 0.24760476712832805,
+     "exp(-2x/sigma2)": 0.22313016014842982
+    },
+    {
+     "n": 60,
+     "x": 1.0,
+     "P(Z_n/n>x|alive)": 0.056087843546904714,
+     "exp(-2x/sigma2)": 0.049787068367863944
+    },
+    {
+     "n": 60,
+     "x": 2.0,
+     "P(Z_n/n>x|alive)": 0.002745978579549025,
+     "exp(-2x/sigma2)": 0.0024787521766663585
+    },
+    {
+     "n": 120,
+     "x": 0.25,
+     "P(Z_n/n>x|alive)": 0.4949265500927918,
+     "exp(-2x/sigma2)": 0.4723665527410147
+    },
+    {
+     "n": 120,
+     "x": 0.5,
+     "P(Z_n/n>x|alive)": 0.23582578525994563,
+     "exp(-2x/sigma2)": 0.22313016014842982
+    },
+    {
+     "n": 120,
+     "x": 1.0,
+     "P(Z_n/n>x|alive)": 0.052250662094848514,
+     "exp(-2x/sigma2)": 0.049787068367863944
+    },
+    {
+     "n": 120,
+     "x": 2.0,
+     "P(Z_n/n>x|alive)": 0.0017238267352812629,
+     "exp(-2x/sigma2)": 0.0024787521766663585
+    }
+   ],
+   "survival": [
+    {
+     "n": 30,
+     "P_alive": 0.08405786346101723,
+     "2/(n sigma2)": 0.1
+    },
+    {
+     "n": 60,
+     "P_alive": 0.04523798043654524,
+     "2/(n sigma2)": 0.05
+    },
+    {
+     "n": 120,
+     "P_alive": 0.023604500224529607,
+     "2/(n sigma2)": 0.025
+    }
+   ],
+   "yule_sackin_mean": 259.8716577540107,
+   "yule_sackin_theory": 262.2834431149101,
+   "sackin_rel_error": 0.009195339714382007,
+   "n_reps": 187,
+   "theorem": "Z_n/n | survival -> Exp(2/sigma^2); limit tree = Yule, E[Sackin] = 2n(H_n-1)"
+  },
+  "t25": {
+   "ld_orbit_rate": -0.22314355131420965,
+   "ld_rate_exact": -0.2231435513142097,
+   "ld_rate_error": 5.551115123125783e-17,
+   "singularity_orbit": [
+    [
+     0.05,
+     {
+      "re": 0.95,
+      "im": 0.21794494717703367
+     }
+    ],
+    [
+     0.1,
+     {
+      "re": 0.9,
+      "im": 0.30000000000000004
+     }
+    ],
+    [
+     0.15,
+     {
+      "re": 0.85,
+      "im": 0.3570714214271425
+     }
+    ],
+    [
+     0.2,
+     {
+      "re": 0.8,
+      "im": 0.4
+     }
+    ],
+    [
+     0.25,
+     {
+      "re": 0.75,
+      "im": 0.4330127018922193
+     }
+    ],
+    [
+     0.3,
+     {
+      "re": 0.7,
+      "im": 0.458257569495584
+     }
+    ],
+    [
+     0.35,
+     {
+      "re": 0.65,
+      "im": 0.47696960070847283
+     }
+    ],
+    [
+     0.4,
+     {
+      "re": 0.6,
+      "im": 0.4898979485566356
+     }
+    ],
+    [
+     0.45,
+     {
+      "re": 0.55,
+      "im": 0.49749371855331
+     }
+    ],
+    [
+     0.5,
+     {
+      "re": 0.5,
+      "im": 0.5
+     }
+    ],
+    [
+     0.55,
+     {
+      "re": 0.44999999999999996,
+      "im": 0.49749371855331
+     }
+    ],
+    [
+     0.6,
+     {
+      "re": 0.4,
+      "im": 0.4898979485566356
+     }
+    ],
+    [
+     0.65,
+     {
+      "re": 0.35,
+      "im": 0.47696960070847283
+     }
+    ],
+    [
+     0.7,
+     {
+      "re": 0.30000000000000004,
+      "im": 0.45825756949558405
+     }
+    ],
+    [
+     0.75,
+     {
+      "re": 0.25,
+      "im": 0.4330127018922193
+     }
+    ],
+    [
+     0.8,
+     {
+      "re": 0.19999999999999996,
+      "im": 0.39999999999999997
+     }
+    ],
+    [
+     0.85,
+     {
+      "re": 0.15000000000000002,
+      "im": 0.3570714214271425
+     }
+    ],
+    [
+     0.9,
+     {
+      "re": 0.09999999999999998,
+      "im": 0.3
+     }
+    ],
+    [
+     0.95,
+     {
+      "re": 0.050000000000000044,
+      "im": 0.21794494717703378
+     }
+    ]
+   ],
+   "singularity_invariant_dev": 1.1102230246251565e-16,
+   "frontier_rate": 2.3146853146853146,
+   "frontier_pred": 2.3096853496990337,
+   "frontier_sup_dev": 0.9031465030096619,
+   "frontier_hits": [
+    3,
+    5,
+    7,
+    10,
+    12,
+    14,
+    17,
+    19,
+    21,
+    24,
+    26,
+    28
+   ],
+   "manifold_slope": -1.02912181574126,
+   "manifold_pred": -1.0296194171811581,
+   "manifold_error": 0.0004976014398980766,
+   "lyapunov_1d": 0.35495002903888323,
+   "lyapunov_augmented": 0.35491956039607125,
+   "lyapunov_error": 3.0468642811976032e-05,
+   "arborescences": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "ld_decay_table": [
+    {
+     "r": "1/4",
+     "generations": 12,
+     "D_t": [
+      "1/4",
+      "3/16",
+      "9/64",
+      "27/256",
+      "81/1024",
+      "243/4096",
+      "729/16384",
+      "2187/65536",
+      "6561/262144",
+      "19683/1048576",
+      "59049/4194304",
+      "177147/16777216",
+      "531441/67108864"
+     ],
+     "half_life_generations": 2.409420839653209
+    },
+    {
+     "r": "1/10",
+     "generations": 12,
+     "D_t": [
+      "1/4",
+      "9/40",
+      "81/400",
+      "729/4000",
+      "6561/40000",
+      "59049/400000",
+      "531441/4000000",
+      "4782969/40000000",
+      "43046721/400000000",
+      "387420489/4000000000",
+      "3486784401/40000000000",
+      "31381059609/400000000000",
+      "282429536481/4000000000000"
+     ],
+     "half_life_generations": 6.578813478960585
+    },
+    {
+     "r": "1/50",
+     "generations": 12,
+     "D_t": [
+      "1/4",
+      "49/200",
+      "2401/10000",
+      "117649/500000",
+      "5764801/25000000",
+      "282475249/1250000000",
+      "13841287201/62500000000",
+      "678223072849/3125000000000",
+      "33232930569601/156250000000000",
+      "1628413597910449/7812500000000000",
+      "79792266297612001/390625000000000000",
+      "3909821048582988049/19531250000000000000",
+      "191581231380566414401/976562500000000000000"
+     ],
+     "half_life_generations": 34.309618491520645
+    }
+   ],
+   "four_gamete_ok": true,
+   "theorem": "orbit rates: LD log(1-r); singularity |lam|^2 = 1-r; manifold ratio lam_s/lam_u; delay embedding conserves Lyapunov"
+  }
+ }
+}

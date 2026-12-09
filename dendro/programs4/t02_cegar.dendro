@@ -1,0 +1,7 @@
+# T2 CEGAR：反例引導抽象精化的迭代閉環
+cegar C := bits 4 bad 13 maxiter 24
+claim proved_safe := C.abstract_safe
+claim not_concretely_reachable := C.concrete_reachable == 0
+claim nested := C.nested
+claim refinements := C.iterations == 5
+claim block_shrinks := C.block_sizes[0] == 16

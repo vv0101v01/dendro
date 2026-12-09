@@ -1,0 +1,6 @@
+# T12 樹範疇與 Dendroidal 嫁接
+dendroid D := size 4
+claim grafting_associative := D.associativity_ok
+claim catalan_numbers := D.catalan_ok
+claim fuss_catalan := D.fuss3_ok
+claim checks := D.graft_checks > 10000

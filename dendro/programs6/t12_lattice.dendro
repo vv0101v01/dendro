@@ -1,0 +1,5 @@
+# T12 神經晶格跨疊噴式遞歸（Faà di Bruno vs 符號展開）
+metaop J := mode jet depth 5 order 6
+claim jets_match := J.residual_zero == true
+claim degree := J.degree == 32
+claim memo_saves := J.saving_factor > 1

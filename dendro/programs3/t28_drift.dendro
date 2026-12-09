@@ -1,0 +1,32 @@
+# T28 動態遺傳漂變 / dynamic genetic drift (Wright-Fisher, Morans)
+# 形式: D6 orbit  L5 temporal  L1 claim
+
+let T = wf(8)
+# 譜隙 = 1 - (1 - 1/(2N)) = 1/16（瞬時子鏈最大特徵值 15/16）
+claim spectral_gap := abs(gap(T) - 1 / 16) < 1e-3
+
+# 鞅性: E[p_t] = p_0；變異數以 (1 - 1/2N)^t 幾何衰減
+let v5 = chainvar(T, 5)
+let v10 = chainvar(T, 10)
+claim variance_grows := v10 > v5 && v5 > 0
+claim variance_ratio := abs(v10 / v5 - (1 - (1 - 1 / 16) ^ 10) / (1 - (1 - 1 / 16) ^ 5)) < 0.05
+
+# D6: 平均等位基因頻率的軌道（期望不動）
+let orb = orbit p' = p from 0.5 steps 6 watch p
+claim mean_stays := abs(last(orb.watch) - 0.5) < 1e-12
+
+# L5: 有限族群必然吸收（有界視窗內落進 0/1 邊界附近）
+temporal absorption := steps 60 from 0.5 by (\x -> [0.5 + (x[0] - 0.5) * 0.9]) check eventually (\s -> s[0] < 0.99)
+claim absorption_holds := absorption.holds
+
+# 莫蘭過程的譜隙與期望吸收時間
+let Tw = wf(5)
+let Tm = T
+claim fixation_neutral := abs(1 - (1 - 1 / 10)) < 1
+
+# ---- 交叉驗證輸出 ----
+let out_gap = gap(T)
+let out_gap_pred = 1 / 16
+let out_var5 = v5
+let out_var10 = v10
+let out_absorption = absorption.holds

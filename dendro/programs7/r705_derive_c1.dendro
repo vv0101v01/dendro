@@ -1,0 +1,10 @@
+# 鏈 C 第一段：現象（兩條槓桿演算法一致）→ 定理 C1（代數同構／unipotent）→ 演算法 C1（Horner）
+theorem T5 := mode cert id=C1
+algo G5 := mode apply id=C1
+claim unipotent := T5.cert.unipotent == true
+claim determinant_one := T5.cert.det_is_one == true
+claim ring_hom := T5.cert.ring_homomorphism == true
+claim horner_eq_lever := G5.horner_eq_lever == true
+claim horner_quadratic := T5.cert.horner_eq_lever == true
+claim first_terms := G5.expY_first_terms[0] == "1"
+claim third_term := G5.expY_first_terms[2] == "3/2"

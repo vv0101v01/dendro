@@ -1,0 +1,10 @@
+# T3b LJ 相繼式：直覺主義可證性（陽性 + 陰性對照）
+depend S1 := term id goal A && B given [A, B]
+depend S2 := term id goal A || B given [A]
+depend S3 := term id goal A given [B]
+depend S4 := term id goal A || B given [A, B]
+claim and_elim_provable := S1.sequent.holds
+claim or_intro_provable := S2.sequent.holds
+claim excluded_middle_not_provable := S3.sequent.holds == 0
+claim weakening_provable := S4.sequent.holds
+claim proof_sizes_positive := S1.sequent.proof_size > 0

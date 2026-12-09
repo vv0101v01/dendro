@@ -1,0 +1,7 @@
+# T7 動態質譜裂解樹：DAG 上的最佳裂解樹 DP 與全枚舉一致
+mergetree FR := mode frag precursor 136 peaks [136, 118, 100, 90, 72, 44, 28]
+claim dp_equals_bruteforce := FR.score_residual == 0
+claim mass_balance := FR.mass_balance_ok == true
+claim explains_six_losses := FR.explained == 6
+claim enumerations_positive := FR.n_assignments > 0
+claim peaks_seven := len(FR.peaks) == 7

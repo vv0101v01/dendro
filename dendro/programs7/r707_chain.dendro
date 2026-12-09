@@ -1,0 +1,10 @@
+# 反思：把「定理 → 演算法 → 定理 → 演算法」的往復本身當作資料
+theorem WA := mode chain chain=A
+theorem WB := mode chain chain=B
+theorem WC := mode chain chain=C
+claim chain_a_steps := WA.n_steps == 5
+claim chain_a_two_theorems := WA.n_theorems == 2
+claim chain_a_two_algos := WA.n_algorithms == 2
+claim chain_b_symmetric := WB.n_theorems == WC.n_theorems
+claim chain_b_algos := WB.n_algorithms == 2
+claim chain_c_steps := WC.n_steps == 5

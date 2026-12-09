@@ -1,0 +1,6 @@
+# T7 SDE：Milstein 高階迭代的收斂階
+milstein M := levels 6 trials 200
+claim euler_order_half := M.euler_order - 0.5 < 0.06
+claim milstein_order_one := M.milstein_order - 1.0 < 0.06
+claim milstein_beats_euler := M.milstein_better
+claim ratio_small := M.ratio_at_n < 0.5

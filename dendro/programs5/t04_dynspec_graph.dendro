@@ -1,0 +1,7 @@
+# T4 動態量子圖譜重構樹：世俗行列式、一般／解耦分支、有限差分交叉驗證
+dynspec QG := mode graph lengths [1.0, 2.0, 1.5] kmax 20
+claim generic_branch_satisfies_cot := QG.generic_roots_satisfy_cot == true
+claim fd_agreement := QG.fd_max_rel_err < 0.01
+claim branches_consistent := QG.n_eigs <= QG.n_generic + QG.n_decoupled
+claim decoupled_nonempty := QG.n_decoupled > 0
+claim first_energy_positive := QG.first_energies[0] > 0

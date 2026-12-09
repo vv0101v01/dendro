@@ -1,0 +1,28 @@
+# T19 動態擾動傳播譜半徑 / spectral radius of dynamically propagated perturbations
+# 形式: D6 orbit  L3 lfp  H1 kernel  L1 claim
+
+let A = [[0.4, -0.5, 0.1], [0.3, 0.2, 0.2], [0.0, 0.6, 0.5]]
+let r = rho(A)
+
+# Gelfand 公式: rho = lim ||A^k||^(1/k)，軌道上的對數斜率即 log rho
+let orb = orbit M' = mm(M, A) from A steps 16 watch specnorm(M)
+claim gelfand := abs(fit_rate(orb.watch) - log(r)) < 0.12
+
+# 分枝增益的可解性 = 收斂的充要條件 b*rho < 1（L3 的最小不動點）
+let Gs = lfp \X -> add(eye(3), scale(matmul(A, X), 0.5)) from zeros(3) eps 1e-13 max 300
+claim branching_resolvent := Gs.contraction < 1
+claim contraction_equals_b_rho := abs(Gs.contraction - 0.5 * r) < 0.05
+
+# 越界時（b*rho > 1）不動點不存在：迭代用盡
+let Gu = lfp \X -> add(eye(3), scale(matmul(A, X), 2)) from zeros(3) eps 1e-13 max 25
+claim divergent_branching := Gu.iters == 25
+
+# 硬體協作：向量內積的 naive 與 lane 分塊排程，運算量與能量模型
+kernel threads=4 lanes=8 dtype=f32 {
+  dot([1, 2, 3, 4, 5, 6, 7, 8], [8, 7, 6, 5, 4, 3, 2, 1])
+}
+
+# ---- 交叉驗證輸出 ----
+let out_rho = r
+let out_gelfand_gap = abs(fit_rate(orb.watch) - log(r))
+let out_contraction = Gs.contraction

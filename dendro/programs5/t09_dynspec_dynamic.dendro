@@ -1,0 +1,6 @@
+# T9 動態譜樹：Cauchy 交錯與 Laplacian 單調性
+dynspec DS := mode dynamic n 7
+claim interlacing := DS.interlacing_holds == true
+claim no_violation := DS.interlacing_violation == 0
+claim monotone_edges := DS.laplacian_monotone == true
+claim fiedler_increasing := DS.fiedler_increasing == true

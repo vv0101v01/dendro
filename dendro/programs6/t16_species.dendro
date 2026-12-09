@@ -1,0 +1,10 @@
+# 範疇化見證：Prüfer 雙射（標號）與 Otter 公式（非標號）
+lever PB := mode prufer n 6
+claim bijection := PB.bijection_ok == true
+claim cayley := PB.distinct_trees == 1296
+lever OT := mode otter order 12
+claim otter_holds := OT.holds == true
+claim unrooted_12 := OT.A[11] == 551
+claim rooted_12 := OT.T[11] == 4766
+lever EX := mode species order 8
+claim exponential_formula := EX.holds == true

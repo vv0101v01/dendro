@@ -1,0 +1,36 @@
+# T21 交配譜系樹代數 / mating pedigree tree algebra
+# 形式: L3 lfp (矩陣最小不動點)  L1 claim  D8 consistent
+
+# 0,1 奠基者；2,3 為全同胞；4 為全同胞交配子代（F = 1/4）
+let ped = [[-1, -1], [-1, -1], [0, 1], [0, 1], [2, 3]]
+let A = tabular(ped)
+let P = parentM(ped)
+let D = diag(mendel(ped, A))
+
+# T = (I - P)^-1 是 Neumann 級數的最小不動點；P 冪零 ⇒ 有限步收斂
+let Tm = lfp \X -> add(eye(5), matmul(P, X)) from zeros(5) eps 0.0 max 40
+claim nilpotent_iterations := Tm.iters <= 5
+
+# Henderson 分解 A = T D T^T
+let recon = mm(mm(Tm.x, D), transpose(Tm.x))
+claim henderson_identity := normfro(sub(A, recon)) < 1e-12
+claim A_symmetric := symm(A)
+
+# 近親係數 = A[i][i] - 1；全同胞交配子代 F = 1/4
+let F4 = A[4][4] - 1
+claim inbreeding := abs(F4 - 0.25) < 1e-12
+claim half_sib_free := abs(A[2][2] - 1) < 1e-12
+
+# 交配算子么半：結合律
+let M1 = [[0.5, 0.5, 0], [0.25, 0.5, 0.25], [0, 0.5, 0.5]]
+let M2 = [[1, 0, 0], [0.5, 0.5, 0], [0, 1, 0]]
+claim mating_associative := normfro(sub(mm(mm(M1, M2), M1), mm(M1, mm(M2, M1)))) < 1e-12
+
+# 計算對偶: 稠密 A 對稀疏 A^-1
+claim sparsity_contrast := nnz(inv(A)) < nnz(A)
+claim dense_A := nnz(A) >= 23
+
+# ---- 交叉驗證輸出 ----
+let out_tdt_err = normfro(sub(A, recon))
+let out_T_iters = Tm.iters
+let out_inbreeding = F4

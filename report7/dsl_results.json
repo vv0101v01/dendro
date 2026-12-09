@@ -1,0 +1,844 @@
+{
+ "python": {
+  "A1": {
+   "kind": "theorem",
+   "id": "A1",
+   "law": "e(x) = 2λ²v(1−v)/γ + O(γ⁻²)，v = x²/(λγ)；sup e = λ²/(2γ) @ x = √(λγ/2)",
+   "sup_matches": true,
+   "location_matches": true,
+   "residual_order_2": 1.0
+  },
+  "A2": {
+   "kind": "theorem",
+   "id": "A2",
+   "reduced_field": "ẋ = (λx − x³/γ)/(1 − 2x²/γ²)，不動點仍為 0, ±√(λγ)",
+   "improves": 1.0,
+   "fixed_point_unbiased": true
+  },
+  "B1": {
+   "kind": "theorem",
+   "id": "B1",
+   "n_sym": 240,
+   "k": 2,
+   "epsilon": 0.006666666666666667,
+   "epsilon_rel": 0.00017045648246002797,
+   "recall_measured": 1.0,
+   "recall_lower_bound": 1.0,
+   "sound": 1.0,
+   "slack": 0.0,
+   "gap_min": 0.092,
+   "gap_median": 0.096,
+   "drop_critical_epsilon": 39.0,
+   "drop_critical_recall": 0.0,
+   "recall": 1.0
+  },
+  "B2": {
+   "kind": "theorem",
+   "id": "B2",
+   "n_sym": 240,
+   "k": 2,
+   "closed_form_always": 1.0,
+   "certified_implies_recall_1": true,
+   "certified_is_upper_interval": 1.0,
+   "recall_monotone": true,
+   "counterexample": null,
+   "min_s_for_full_recall": 2
+  },
+  "C1": {
+   "kind": "theorem",
+   "id": "C1",
+   "phi": "exp",
+   "order": 10,
+   "unipotent": true,
+   "diag_one": true,
+   "det_is_one": 1.0,
+   "ring_homomorphism": 1.0,
+   "horner_eq_lever": 1.0,
+   "identity_holds": true
+  },
+  "C2": {
+   "kind": "theorem",
+   "id": "C2",
+   "phi": "exp",
+   "order": 10,
+   "nilpotency_index": 8,
+   "geometric_series_inverts": 1.0,
+   "three_agree": 1.0,
+   "trace_N": "0",
+   "N_nonzero_entries": 36
+  },
+  "W": {
+   "n_theorems": 2,
+   "n_steps": 5
+  },
+  "S": {
+   "all_hold": 1.0
+  }
+ },
+ "track_c": {
+  "a1_sup": [
+   0.0125,
+   0.003125,
+   0.00078125
+  ],
+  "a1_location": [
+   4.47213595499958,
+   8.94427190999916,
+   17.88854381999832
+  ],
+  "a2_gain": [
+   54.400000000000006,
+   217.60000000000002,
+   870.4000000000001
+  ],
+  "a2_fixed_point": [
+   6.324555320336759,
+   12.649110640673518,
+   25.298221281347036
+  ],
+  "b1_epsilon": 0.006666666666666667,
+  "b1_recall": 1.0,
+  "b2_min_s": 2,
+  "c1_det": 1.0,
+  "c2_psi": [
+   1.0,
+   -1.0,
+   0.5,
+   -0.16666666666666666,
+   0.041666666666666664,
+   -0.008333333333333333,
+   0.001388888888888889
+  ],
+  "c2_nilpotency_bound": 10
+ },
+ "programs": [
+  {
+   "topic": "A1",
+   "program": "r701_derive_a1",
+   "result": {
+    "kind": "algo",
+    "id": "A1",
+    "algo": "由 e = −ẏ/γ、ẏ = 2xẋ/γ 兩式直接寫出 e(x)；量測點與上確界以驗證律",
+    "sup_times_gamma": [
+     0.5125521265762334,
+     0.5031294817320742,
+     0.5007815487877565
+    ],
+    "located_at": [
+     4.558330434343712,
+     8.986312135184866,
+     17.909716203562727
+    ],
+    "theory_location": [
+     4.47213595499958,
+     8.94427190999916,
+     17.88854381999832
+    ],
+    "sup_matches": true,
+    "location_matches": true,
+    "residual_order_2": true
+   },
+   "keys": [
+    "G1",
+    "T1",
+    "gamma40_upper",
+    "gamma40_window",
+    "gamma640_window",
+    "law_holds",
+    "location_law",
+    "location_near",
+    "location_theory",
+    "residual_order",
+    "sup_law"
+   ]
+  },
+  {
+   "topic": "A2",
+   "program": "r702_evolve_a2",
+   "result": {
+    "kind": "algo",
+    "id": "A2",
+    "algo": "把 y = (x² − ẏ)/γ 代回慢方程 ⇒ 一維封閉場；以一維積分替代二維",
+    "improvement": [
+     52.26421080314028,
+     215.0196186533364,
+     866.1453206593401
+    ],
+    "fixed_point_unbiased": true,
+    "improves": true,
+    "x_end": [
+     6.3245549410193265,
+     12.649104770200015,
+     25.298167433946517
+    ]
+   },
+   "keys": [
+    "G2",
+    "T2",
+    "fixed_point_160",
+    "fixed_point_160_hi",
+    "fixed_point_unbiased",
+    "gain_gamma40",
+    "gain_gamma640",
+    "gain_scales",
+    "improves_tracking"
+   ]
+  },
+  {
+   "topic": "B1",
+   "program": "r703_derive_b1",
+   "result": {
+    "kind": "algo",
+    "id": "B1",
+    "algo": "全查詢算 g_k；比較 P(g_k > 2ε) 與實測 recall（驗soundness）",
+    "epsilon": 0.006666666666666667,
+    "recall": 1.0,
+    "recall_lower_bound": 1.0,
+    "sound": true,
+    "gap_min": 0.092,
+    "drop_critical_recall": 0.0
+   },
+   "keys": [
+    "G3",
+    "T3",
+    "bound_full",
+    "bound_tight",
+    "critical_coord_matters",
+    "distortion_small",
+    "gap_dominates",
+    "recall_full",
+    "soundness"
+   ]
+  },
+  {
+   "topic": "B2",
+   "program": "r704_evolve_b2",
+   "result": {
+    "kind": "algo",
+    "id": "B2",
+    "algo": "對 s 掃描並枚舉全部子集驗證封閉解；以 2ε*(s) ≤ ḡ_k 反解保證的 s",
+    "closed_form_always": true,
+    "certified_is_upper_interval": true,
+    "certified_implies_recall_1": true,
+    "min_s_for_full_recall": 2,
+    "curve": [
+     {
+      "s": 1,
+      "S_star": [
+       0
+      ],
+      "eps_star": 0.11066666666666691,
+      "eps_best_by_enum": 0.11066666666666691,
+      "closed_form_correct": true,
+      "recall": 0.5,
+      "recall_max_by_enum": 0.5,
+      "gap_min_at_S_star": 0.0,
+      "certified": false,
+      "recall_is_optimum": true,
+      "n_subsets": 3
+     },
+     {
+      "s": 2,
+      "S_star": [
+       0,
+       1
+      ],
+      "eps_star": 0.006666666666667709,
+      "eps_best_by_enum": 0.006666666666667709,
+      "closed_form_correct": true,
+      "recall": 1.0,
+      "recall_max_by_enum": 1.0,
+      "gap_min_at_S_star": 0.092,
+      "certified": true,
+      "recall_is_optimum": true,
+      "n_subsets": 3
+     },
+     {
+      "s": 3,
+      "S_star": [
+       0,
+       1,
+       2
+      ],
+      "eps_star": 0.0,
+      "eps_best_by_enum": 0.0,
+      "closed_form_correct": true,
+      "recall": 1.0,
+      "recall_max_by_enum": 1.0,
+      "gap_min_at_S_star": 0.08866666666666667,
+      "certified": true,
+      "recall_is_optimum": true,
+      "n_subsets": 1
+     }
+    ]
+   },
+   "keys": [
+    "G4",
+    "T4",
+    "certified_sound",
+    "certified_upper_interval",
+    "closed_form",
+    "curve_full",
+    "curve_partial",
+    "dim_le_total",
+    "minimal_dim"
+   ]
+  },
+  {
+   "topic": "C1",
+   "program": "r705_derive_c1",
+   "result": {
+    "kind": "algo",
+    "id": "C1",
+    "algo": "冪次連乘建 M；Horner 求 f(Y)；檢驗單位下三角與環同態",
+    "unipotent": true,
+    "det_is_one": true,
+    "ring_homomorphism": true,
+    "horner_eq_lever": true,
+    "expY_first_terms": [
+     "1",
+     "1",
+     "3/2",
+     "8/3",
+     "125/24",
+     "54/5"
+    ]
+   },
+   "keys": [
+    "G5",
+    "T5",
+    "determinant_one",
+    "first_terms",
+    "horner_eq_lever",
+    "horner_quadratic",
+    "ring_hom",
+    "third_term",
+    "unipotent"
+   ]
+  },
+  {
+   "topic": "C2",
+   "program": "r706_evolve_c2",
+   "result": {
+    "kind": "algo",
+    "id": "C2",
+    "algo": "求 N = M − I、其冪零指數與有限幾何和；與 t/φ(t) 及 Lagrange 反演三軌比對",
+    "nilpotency_index": 8,
+    "geometric_series_inverts": true,
+    "three_agree": true,
+    "psi_terms": [
+     "0",
+     "1",
+     "-1",
+     "1/2",
+     "-1/6",
+     "1/24"
+    ]
+   },
+   "keys": [
+    "G6",
+    "T6",
+    "geometric_inverts",
+    "nilpotent",
+    "psi_cubic",
+    "psi_linear",
+    "psi_quadratic",
+    "three_tracks"
+   ]
+  },
+  {
+   "topic": "W",
+   "program": "r707_chain",
+   "result": {
+    "kind": "theorem",
+    "mode": "chain",
+    "chain": "A",
+    "steps": [
+     "現象：奴役誤差 × γ → 1/2（第六輪 t03）",
+     "定理 A1：e = 2λ²v(1−v)/γ + O(γ⁻²)，上確界 λ²/(2γ) @ x = √(λγ/2)",
+     "演算法 A1：由律直接預測誤差剖面與上確界（免積分）",
+     "定理 A2（演化）：約化場 ẋ = (λx − x³/γ)/(1 − 2x²/γ²)；不動點不變",
+     "演算法 A2：以修正後的一維場替代二維（追蹤誤差降 ~γ 倍）"
+    ],
+    "n_steps": 5,
+    "n_theorems": 2,
+    "n_algorithms": 2
+   },
+   "keys": [
+    "WA",
+    "WB",
+    "WC",
+    "chain_a_steps",
+    "chain_a_two_algos",
+    "chain_a_two_theorems",
+    "chain_b_algos",
+    "chain_b_symmetric",
+    "chain_c_steps"
+   ]
+  },
+  {
+   "topic": "S",
+   "program": "r708_sweep",
+   "result": {
+    "kind": "theorem",
+    "mode": "sweep",
+    "ids": [
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "C1",
+     "C2"
+    ],
+    "flags": {
+     "A1": true,
+     "A2": true,
+     "B1": true,
+     "B2": true,
+     "C1": true,
+     "C2": true
+    },
+    "all_hold": true
+   },
+   "keys": [
+    "D",
+    "S",
+    "ST1",
+    "ST2",
+    "a1_decider",
+    "a1_flag",
+    "all_hold",
+    "c2_decider",
+    "c2_flag",
+    "distinct_hashes",
+    "legacy_still_16"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "topic": "A1",
+   "program": "r701_derive_a1",
+   "claims": 9,
+   "failed": [],
+   "forms": [
+    "algo",
+    "theorem"
+   ]
+  },
+  {
+   "topic": "A2",
+   "program": "r702_evolve_a2",
+   "claims": 7,
+   "failed": [],
+   "forms": [
+    "algo",
+    "theorem"
+   ]
+  },
+  {
+   "topic": "B1",
+   "program": "r703_derive_b1",
+   "claims": 7,
+   "failed": [],
+   "forms": [
+    "algo",
+    "theorem"
+   ]
+  },
+  {
+   "topic": "B2",
+   "program": "r704_evolve_b2",
+   "claims": 7,
+   "failed": [],
+   "forms": [
+    "algo",
+    "theorem"
+   ]
+  },
+  {
+   "topic": "C1",
+   "program": "r705_derive_c1",
+   "claims": 7,
+   "failed": [],
+   "forms": [
+    "algo",
+    "theorem"
+   ]
+  },
+  {
+   "topic": "C2",
+   "program": "r706_evolve_c2",
+   "claims": 6,
+   "failed": [],
+   "forms": [
+    "algo",
+    "theorem"
+   ]
+  },
+  {
+   "topic": "W",
+   "program": "r707_chain",
+   "claims": 6,
+   "failed": [],
+   "forms": [
+    "theorem"
+   ]
+  },
+  {
+   "topic": "S",
+   "program": "r708_sweep",
+   "claims": 7,
+   "failed": [],
+   "forms": [
+    "nf",
+    "theorem"
+   ]
+  }
+ ],
+ "crosscheck": [
+  {
+   "topic": "A1",
+   "quantity": "誤差上確界 × γ → λ²/2",
+   "key": "sup_times_gamma[2]",
+   "dsl": 0.5007815487877565,
+   "python": 0.5007815487877565,
+   "expected": 0.5,
+   "tol": 0.01,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 A1：sup|e| = λ²/(2γ)"
+  },
+  {
+   "topic": "A1",
+   "quantity": "上確界位置 → √(λγ/2)",
+   "key": "located_at[2]",
+   "dsl": 17.909716203562727,
+   "python": 17.909716203562727,
+   "expected": 17.88854381999832,
+   "tol": 0.1,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 A1：極值在 v = 1/2"
+  },
+  {
+   "topic": "A1",
+   "quantity": "位置理論值",
+   "key": "theory_location[2]",
+   "dsl": 17.88854381999832,
+   "python": 17.88854381999832,
+   "expected": 17.88854381999832,
+   "tol": 1e-09,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "√(λγ/2) 閉式"
+  },
+  {
+   "topic": "A1",
+   "quantity": "剖面殘差 × γ² 有界",
+   "key": "residual_order_2",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 A1 的 O(γ⁻²) 餘項"
+  },
+  {
+   "topic": "A2",
+   "quantity": "修正場的改良倍數 ≍ κγ",
+   "key": "improvement[2]",
+   "dsl": 866.1453206593401,
+   "python": 866.1453206593401,
+   "expected": 870.4000000000001,
+   "tol": 43.52000000000001,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 A2：暫態誤差 O(1/γ) → O(γ⁻³)"
+  },
+  {
+   "topic": "A2",
+   "quantity": "不動點 = √(λγ)",
+   "key": "x_end[1]",
+   "dsl": 12.649104770200015,
+   "python": 12.649104770200015,
+   "expected": 12.649110640673518,
+   "tol": 0.001,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 A2：不動點免修正"
+  },
+  {
+   "topic": "A2",
+   "quantity": "修正後確實更準",
+   "key": "improves",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "演算法 A2"
+  },
+  {
+   "topic": "B1",
+   "quantity": "失真 = Σ_{j∉S}Δ_j",
+   "key": "epsilon",
+   "dsl": 0.006666666666666667,
+   "python": 0.006666666666666667,
+   "expected": 0.006666666666666667,
+   "tol": 1e-12,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 B1：截斷距離差恰為全距和"
+  },
+  {
+   "topic": "B1",
+   "quantity": "recall 下界 ≤ 實測 recall",
+   "key": "sound",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 B1（單側）"
+  },
+  {
+   "topic": "B1",
+   "quantity": "實測 recall = 1",
+   "key": "recall",
+   "dsl": 1.0,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "間隙 > 2ε"
+  },
+  {
+   "topic": "B2",
+   "quantity": "封閉解 = 窮舉最優",
+   "key": "closed_form_always",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 B2：可加性 ⇒ 全距最大的 s 個"
+  },
+  {
+   "topic": "B2",
+   "quantity": "保證區為上區間",
+   "key": "certified_is_upper_interval",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 B2 推論"
+  },
+  {
+   "topic": "B2",
+   "quantity": "最小索引維度 = 2",
+   "key": "min_s_for_full_recall",
+   "dsl": 2,
+   "python": 2,
+   "expected": 2,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "2ε*(1) > ḡ_k、2ε*(2) < ḡ_k"
+  },
+  {
+   "topic": "C1",
+   "quantity": "det M = 1（單位下三角）",
+   "key": "det_is_one",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 C1：unipotent"
+  },
+  {
+   "topic": "C1",
+   "quantity": "環同態 L(fg) = L(f)L(g)",
+   "key": "ring_homomorphism",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 C1：代數同構"
+  },
+  {
+   "topic": "C1",
+   "quantity": "Horner ≡ 係數槓桿",
+   "key": "horner_eq_lever",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "演算法 C1：O(n²)"
+  },
+  {
+   "topic": "C2",
+   "quantity": "ψ 係數 = (−1)^{k−1}/(k−1)!",
+   "key": "psi_terms[3]",
+   "dsl": "1/2",
+   "python": 0.5,
+   "expected": 0.5,
+   "tol": 1e-15,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 C2：ψ = t·e^{−t}"
+  },
+  {
+   "topic": "C2",
+   "quantity": "有限等比級數 = 逆矩陣",
+   "key": "geometric_series_inverts",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 C2：Σ(−N)^k = (I+N)⁻¹"
+  },
+  {
+   "topic": "C2",
+   "quantity": "三軌反演一致",
+   "key": "three_agree",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "演算法 C2"
+  },
+  {
+   "topic": "C2",
+   "quantity": "冪零指數 ≤ n",
+   "key": "nilpotency_index",
+   "dsl": 8,
+   "python": 8,
+   "expected": 10.0,
+   "tol": 10.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "N 嚴格下三角 ⇒ Nⁿ = 0"
+  },
+  {
+   "topic": "W",
+   "quantity": "鏈 A 五步、兩定理兩演算法",
+   "key": "n_theorems",
+   "dsl": 2,
+   "python": 2,
+   "expected": 2.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "§2 的往復結構"
+  },
+  {
+   "topic": "W",
+   "quantity": "鏈 A 步數",
+   "key": "n_steps",
+   "dsl": 5,
+   "python": 5,
+   "expected": 5.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "現象→定理→算法→定理→算法"
+  },
+  {
+   "topic": "S",
+   "quantity": "六條新定理全部成立",
+   "key": "all_hold",
+   "dsl": true,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "§3 總檢"
+  }
+ ],
+ "nfs": {
+  "A1": {
+   "hash": "fdb2852fa4a81790",
+   "decide": "order",
+   "title": "奴役誤差的一階律（誤差上確界 = λ²/2γ，位置 √(λγ/2)）"
+  },
+  "A2": {
+   "hash": "d0f6c78042537cbd",
+   "decide": "order",
+   "title": "慢流形的 γ⁻² 修正：不動點免修正、暫態得修正"
+  },
+  "B1": {
+   "hash": "2d5167fcc089bcd4",
+   "decide": "exact_enum",
+   "title": "檢索的間隙判據（g_k > 2ε ⇒ top-k 不變，單側下界）"
+  },
+  "B2": {
+   "hash": "a0811db53d4f9574",
+   "decide": "integer_count",
+   "title": "失真可加性 ⇒ 最優座標集封閉解（全距最大的 s 個）與保證區"
+  },
+  "C1": {
+   "hash": "58369964df20c3a3",
+   "decide": "poly_identity",
+   "title": "反演槓桿是代數同構且 unipotent（Horner O(n²)、det = 1）"
+  },
+  "C2": {
+   "hash": "24f30eb788bd3acf",
+   "decide": "poly_identity",
+   "title": "複合逆 = 有限等比級數（Nilpotent 幾何和取代牛頓迭代）"
+  }
+ },
+ "summary": {
+  "programs": 8,
+  "claims": 56,
+  "claims_failed": 0,
+  "three_track_passed": 23,
+  "three_track_total": 23,
+  "theorems": 6,
+  "nf_records": 6,
+  "forms7": 2,
+  "forms_total": 47,
+  "seconds": 3.88
+ }
+}

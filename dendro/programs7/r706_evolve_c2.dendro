@@ -1,0 +1,9 @@
+# 鏈 C 第二段：定理 C1 → 定理 C2（演化：有限等比級數）→ 演算法 C2（三軌反演）
+theorem T6 := mode cert id=C2
+algo G6 := mode apply id=C2
+claim nilpotent := T6.cert.nilpotency_index <= 10
+claim geometric_inverts := T6.cert.geometric_series_inverts == true
+claim three_tracks := G6.three_agree == true
+claim psi_linear := G6.psi_terms[1] == "1"
+claim psi_quadratic := G6.psi_terms[2] == "-1"
+claim psi_cubic := G6.psi_terms[3] == "1/2"

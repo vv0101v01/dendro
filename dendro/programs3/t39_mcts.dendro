@@ -1,0 +1,31 @@
+# T39 動態蒙地卡羅迭代樹 / dynamic Monte-Carlo tree search (UCT)
+# 形式: L1 claim  L5 temporal  D6 orbit  L2 forall
+
+let r = regret([0.9, 0.8, 0.7, 0.6], 2000, 3)
+
+# 定理: UCB1 的經驗後悔低於 Auer 上界，且只以 log N 成長
+claim regret_bounded := r.regret < r.bound
+claim log_growth := r.log_slope < 8 * (1 / 0.1 + 1 / 0.2 + 1 / 0.3)
+claim best_arm_dominant := r.pulls[0] > r.pulls[3]
+
+# UCB 指數: 訪問次數少時探索項大
+claim ucb_explores := ucb(0.5, 1, 100, 1.414) > ucb(0.5, 50, 100, 1.414)
+claim ucb_exploits := ucb(0.9, 100, 100, 1.414) > ucb(0.5, 100, 100, 1.414)
+
+# D6: 根的 Q 值軌道（移動平均）在外層迭代中收斂
+let qrun = orbit q' = q + 0.3 * (0.9 - q) from 0.0 steps 40 watch q
+claim q_converges := abs(last(qrun.watch) - 0.9) < 1e-4
+
+# L5: 有界 LTL —— 探索預算倍增時，「已鎖定最佳手臂」最終恆真
+temporal locked := steps 30 from [0.2] by (\s -> [s[0] + 0.25 * (1 - s[0])]) check eventually (\s -> s[0] > 0.99)
+claim locks_in := locked.holds
+
+# L2: 對所有預算，後悔都低於上界
+forall b in [200, 600, 2000] { regret([0.9, 0.8, 0.7], b, 5).regret < 2000 }
+
+# ---- 交叉驗證輸出 ----
+let out_regret = r.regret
+let out_bound = r.bound
+let out_slope = r.log_slope
+let out_pulls_best = r.pulls[0]
+let out_q_final = last(qrun.watch)

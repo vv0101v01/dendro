@@ -1,0 +1,1902 @@
+{
+ "python": {
+  "T1": {
+   "kind": "metaop",
+   "mode": "operator",
+   "n": 5,
+   "dim": 25,
+   "diagonal_case_exact": true,
+   "diag_matches_diffs": true,
+   "distinct_ad_eigenvalues": 9,
+   "ad_multiplicity": 25,
+   "charpoly_matches_spec_diff": true,
+   "trace_ad": "0",
+   "lie_homomorphism_residual_zero": true,
+   "similarity_invariant": true
+  },
+  "T2": {
+   "kind": "metaindex",
+   "mode": "bridge",
+   "bits": 6,
+   "n_symbols": 64,
+   "k": 5,
+   "recall_iso_bridge": 1.0,
+   "recall_lossy_bridge": 0.45,
+   "two_level_exact": true,
+   "recall_two_level": 1.0,
+   "comparisons_brute": 63,
+   "comparisons_two_level": 32.0,
+   "work_ratio": 0.5079365079365079
+  },
+  "T3": {
+   "kind": "slaving",
+   "mode": "slaving",
+   "lam": 1.0,
+   "slaving_loop_converged": true,
+   "slaving_loop_final_err": 0.0
+  },
+  "T4": {
+   "kind": "coverage",
+   "mode": "env",
+   "d": 2,
+   "eps": 0.25,
+   "grid_size": 16,
+   "volume_lower_bound": 4.0,
+   "grid_uncovered_points": 0,
+   "grid_covering_radius": 0.125,
+   "greedy_size": 9,
+   "greedy_over_grid": 0.5625,
+   "greedy_over_lower_bound": 2.25,
+   "lattice_points": 441,
+   "cell_radius": 0.125
+  },
+  "T5": {
+   "kind": "metaop",
+   "mode": "isomorphism",
+   "energy_drift_symplectic": 0.002176038062324026,
+   "energy_drift_explicit": 0.5345730766336452,
+   "drift_ratio": 0.004070609159793719,
+   "dt": 0.01,
+   "T": 100.0
+  },
+  "T6": {
+   "kind": "coverage",
+   "mode": "program",
+   "p": 11,
+   "n_hypotheses": 121,
+   "unique_targets": 121,
+   "n_targets": 121,
+   "unique_fraction": 1.0,
+   "held_out_accuracy": 1.0,
+   "mdl_bits": 6.918863237274595,
+   "examples_needed": 2
+  },
+  "T7": {
+   "kind": "causnf",
+   "mode": "learn",
+   "joint_sum": "1",
+   "n_states": 16,
+   "cpdag_matches_truth": true,
+   "do_value": "17/20",
+   "intervention_value": "17/20",
+   "do_residual": "0"
+  },
+  "T8": {
+   "kind": "slaving",
+   "mode": "pulse",
+   "n": 512,
+   "dx": 0.078125,
+   "steps": 200,
+   "dt": 0.01,
+   "soliton_amp": 1.0,
+   "g": -1.0,
+   "mass_drift": 4.1300296516055823e-14,
+   "energy_drift": 0.0033981204207126476,
+   "centre_amplitude_end": 1.000869283785115,
+   "centre_amplitude_error": 0.0008692837851149715,
+   "width_end": 2.578125,
+   "width_theory": 2.633915793849633,
+   "persistent": true,
+   "T": 2.0
+  },
+  "T9": {
+   "kind": "metaop",
+   "mode": "group",
+   "loss0": "1/72",
+   "group_invariant": true,
+   "group_size": 5,
+   "noether_residual": "0",
+   "noether_zero": true,
+   "noether_orbit_avg_residual": "0",
+   "orbit_avg_noether_zero": true,
+   "grad_inner_product_match": true,
+   "grad_ratio_orbit_vs_full": 1.0,
+   "loss_plain_5": 0.0005648437,
+   "loss_orbavg_5": 0.0005648437,
+   "loss_plain_end": 0.0,
+   "loss_orbavg_end": 0.0
+  },
+  "T10": {
+   "kind": "slaving",
+   "mode": "distill",
+   "eps": 1e-06,
+   "max_speed_ratio": 1.25,
+   "same_speed": true,
+   "cost_per_step": "O(d) 兩者相同"
+  },
+  "T11": {
+   "kind": "metaindex",
+   "mode": "compress",
+   "n": 48,
+   "blocks": 4,
+   "params_full": 2304,
+   "params_block": 576,
+   "compression_exact": 4.0,
+   "capacity_full": 7,
+   "capacity_block_single": 2,
+   "capacity_block_total": 8,
+   "block_structure_verified": true,
+   "capacity_linearity": 1.1428571428571428,
+   "capacity_per_param_full": 0.0030381944444444445,
+   "capacity_per_param_block": 0.013888888888888888,
+   "capacity_per_param_gain": 4.571428571428571
+  },
+  "T12": {
+   "kind": "lattice",
+   "mode": "jet",
+   "depth": 5,
+   "order": 6,
+   "residual_zero": true,
+   "degree": 32,
+   "jet_evaluations_memo": 5,
+   "jet_evaluations_naive": 32,
+   "saving_factor": 6.4
+  },
+  "T13": {
+   "kind": "metaindex",
+   "mode": "projection",
+   "iso_charpoly_equal": true,
+   "iso_trees_equal": true,
+   "iso_cycle_equal": true,
+   "pert_charpoly_changed": true,
+   "pert_trees": "64",
+   "pert_trees_A": "72",
+   "invariants_conserved": true
+  },
+  "T14": {
+   "kind": "metaop",
+   "mode": "functor",
+   "kernel_invariant": true,
+   "prediction_residual_iso": "0",
+   "prediction_residual_noniso": "17768662861555255/18874846031078328",
+   "alpha_equal": true,
+   "kernel_distortion_noniso": "435/4"
+  },
+  "L": {
+   "phi": "exp",
+   "order": 10,
+   "A_eq_B": true,
+   "equation_residual_zero": true,
+   "inverse_residual_zero": true
+  },
+  "W": {
+   "n": 6,
+   "sequences": 1296,
+   "distinct_trees": 1296,
+   "cayley": 1296,
+   "roundtrip_ok": true,
+   "bijection_ok": true
+  },
+  "N": {
+   "distinct": 16,
+   "numbers": 22
+  }
+ },
+ "track_c": {
+  "a000081_prefix": [
+   1,
+   1,
+   2,
+   4,
+   9,
+   20,
+   48,
+   115,
+   286,
+   719,
+   1842,
+   4766
+  ],
+  "a000055_prefix": [
+   1,
+   1,
+   1,
+   2,
+   3,
+   6,
+   11,
+   23,
+   47,
+   106,
+   235,
+   551
+  ],
+  "cayley_6": 1296,
+  "catalan_5": 14,
+  "euler_gamma_half": 0.5,
+  "sqrt_160": 12.649110640673518,
+  "dim_end_V5": 25.0,
+  "two_pow_6": 64.0,
+  "grid_eps25_d2": 16.0,
+  "harmonic_8": 2.592857142857143,
+  "n_minus_1_yule": 7.0
+ },
+ "programs": [
+  {
+   "topic": "T1",
+   "program": "t01_metaop",
+   "result": {
+    "kind": "metaop",
+    "mode": "operator",
+    "n": 5,
+    "dim": 25,
+    "diagonal_case_exact": true,
+    "diag_matches_diffs": true,
+    "distinct_ad_eigenvalues": 9,
+    "ad_multiplicity": 25,
+    "charpoly_matches_spec_diff": true,
+    "ad_spectrum": [
+     "-4",
+     "-3",
+     "-2",
+     "-1",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "trace_ad": "0",
+    "lie_homomorphism_residual_zero": true,
+    "similarity_invariant": true,
+    "trace_powers": [
+     "0",
+     "100",
+     "0",
+     "940",
+     "0",
+     "11500"
+    ],
+    "spec_A": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "keys": [
+    "M",
+    "diagonal_case",
+    "dim_is_n_squared",
+    "lie_homomorphism",
+    "similarity_invariant",
+    "spectrum_is_difference"
+   ]
+  },
+  {
+   "topic": "T2",
+   "program": "t02_metaindex",
+   "result": {
+    "kind": "metaindex",
+    "mode": "bridge",
+    "bits": 6,
+    "n_symbols": 64,
+    "k": 5,
+    "recall_iso_bridge": 1.0,
+    "recall_lossy_bridge": 0.45,
+    "two_level_exact": true,
+    "recall_two_level": 1.0,
+    "comparisons_brute": 63,
+    "comparisons_two_level": 32.0,
+    "work_ratio": 0.5079365079365079,
+    "epsilon_probe": {
+     "eps0": 0.0,
+     "eps2": 2.0
+    }
+   },
+   "keys": [
+    "I",
+    "iso_bridge_perfect",
+    "lossy_bridge_degrades",
+    "symbols",
+    "two_level_exact",
+    "work_reduced"
+   ]
+  },
+  {
+   "topic": "T3",
+   "program": "t03_slaving",
+   "result": {
+    "kind": "slaving",
+    "mode": "slaving",
+    "lam": 1.0,
+    "rows": [
+     {
+      "gamma": 10.0,
+      "dt": 0.0025,
+      "x_end": 3.162277659380408,
+      "x_star_theory": 3.1622776601683795,
+      "rel_err_vs_theory": 2.491784563321177e-10,
+      "slave_error_max": 0.05496510678886335,
+      "slave_error_times_gamma": 0.5496510678886335,
+      "traj_gap_max": 0.09985540651920788,
+      "lambda_slow": -2.763932020271491,
+      "lambda_fast": -7.236067979728508,
+      "time_scale_ratio": 2.6180339916673256
+     },
+     {
+      "gamma": 40.0,
+      "dt": 0.000625,
+      "x_end": 6.324554455133303,
+      "x_star_theory": 6.324555320336759,
+      "rel_err_vs_theory": 1.3680067808923167e-07,
+      "slave_error_max": 0.012813803330604223,
+      "slave_error_times_gamma": 0.5125521332241689,
+      "traj_gap_max": 0.04835207751507653,
+      "lambda_slow": -2.1114555682105056,
+      "lambda_fast": -37.8885444317895,
+      "time_scale_ratio": 17.944277399074366
+     },
+     {
+      "gamma": 160.0,
+      "dt": 0.00015625,
+      "x_end": 12.649097691143643,
+      "x_star_theory": 12.649110640673518,
+      "rel_err_vs_theory": 1.0237502258406264e-06,
+      "slave_error_max": 0.003144559267215574,
+      "slave_error_times_gamma": 0.5031294827544919,
+      "traj_gap_max": 0.023980060233505185,
+      "lambda_slow": -2.0256410401482725,
+      "lambda_fast": -157.9743589598517,
+      "time_scale_ratio": 77.98734120645993
+     }
+    ],
+    "pitfork_xstar": [
+     "3.1622776601683795",
+     "6.324555320336759",
+     "12.649110640673518"
+    ],
+    "slaving_loop_converged": true,
+    "slaving_loop_final_err": 0.0,
+    "slave_error_scaling": [
+     0.5496510678886335,
+     0.5125521332241689,
+     0.5031294827544919
+    ]
+   },
+   "keys": [
+    "S",
+    "loop_converged",
+    "pitchfork_theory",
+    "slave_error_locality",
+    "time_scale_separation"
+   ]
+  },
+  {
+   "topic": "T4",
+   "program": "t04_coverage",
+   "result": {
+    "kind": "coverage",
+    "mode": "env",
+    "d": 2,
+    "eps": 0.25,
+    "grid_size": 16,
+    "volume_lower_bound": 4.0,
+    "grid_uncovered_points": 0,
+    "grid_covering_radius": 0.125,
+    "greedy_size": 9,
+    "greedy_over_grid": 0.5625,
+    "greedy_over_lower_bound": 2.25,
+    "lattice_points": 441,
+    "cell_radius": 0.125
+   },
+   "keys": [
+    "C",
+    "grid_covers_all",
+    "grid_size_is_ceil",
+    "inside_volume_bound",
+    "radius_within_eps"
+   ]
+  },
+  {
+   "topic": "T5",
+   "program": "t05_hamgeom",
+   "result": {
+    "kind": "metaop",
+    "mode": "isomorphism",
+    "sp_check": {
+     "shear_k1": {
+      "det": "1",
+      "symplectic": true
+     },
+     "shear_k6": {
+      "det": "1",
+      "symplectic": true
+     },
+     "fib": {
+      "det": "1",
+      "symplectic": true
+     },
+     "neg": {
+      "det": "1",
+      "symplectic": true
+     },
+     "half": {
+      "det": "1/2",
+      "symplectic": false
+     }
+    },
+    "linear_harmonic": {
+     "charpoly": [
+      "1",
+      "0",
+      "1"
+     ],
+     "omega_sq": "1"
+    },
+    "linear_inverted": {
+     "charpoly": [
+      "1",
+      "0",
+      "-1"
+     ],
+     "omega_sq": "-1"
+    },
+    "energy_drift_symplectic": 0.002176038062324026,
+    "energy_drift_explicit": 0.5345730766336452,
+    "drift_ratio": 0.004070609159793719,
+    "dt": 0.01,
+    "T": 100.0
+   },
+   "keys": [
+    "H",
+    "fib_is_symplectic",
+    "inverted_pendulum",
+    "nonunit_det_rejected",
+    "shears_are_symplectic",
+    "symplectic_beats_explicit"
+   ]
+  },
+  {
+   "topic": "T6",
+   "program": "t06_rulelearn",
+   "result": {
+    "kind": "coverage",
+    "mode": "program",
+    "p": 11,
+    "n_hypotheses": 121,
+    "version_space_sizes": [
+     11,
+     1
+    ],
+    "unique_targets": 121,
+    "n_targets": 121,
+    "unique_fraction": 1.0,
+    "held_out_accuracy": 1.0,
+    "mdl_bits": 6.918863237274595,
+    "examples_needed": 2
+   },
+   "keys": [
+    "R",
+    "all_targets_identifiable",
+    "generalises",
+    "unique_after_two",
+    "version_space_shrinks"
+   ]
+  },
+  {
+   "topic": "T7",
+   "program": "t07_causnf",
+   "result": {
+    "kind": "causnf",
+    "mode": "learn",
+    "joint_sum": "1",
+    "n_states": 16,
+    "ci_residuals": {
+     "v2_v1": "1/24",
+     "v2_v3_given_v1": "0",
+     "v2_v3": "1/24",
+     "v1_v4_given_v23": "0"
+    },
+    "cpdag": {
+     "1-2": "undirected",
+     "1-3": "undirected",
+     "2-4": "2->4",
+     "3-4": "3->4"
+    },
+    "cpdag_matches_truth": true,
+    "do_value": "17/20",
+    "intervention_value": "17/20",
+    "do_residual": "0",
+    "v_structure": [
+     [
+      2,
+      4,
+      3
+     ]
+    ]
+   },
+   "keys": [
+    "K",
+    "ci_conditional_independence",
+    "ci_dependence_detected",
+    "cpdag_matches",
+    "do_calculus_exact",
+    "joint_normalised"
+   ]
+  },
+  {
+   "topic": "T8",
+   "program": "t08_pulse",
+   "result": {
+    "kind": "slaving",
+    "mode": "pulse",
+    "n": 512,
+    "dx": 0.078125,
+    "steps": 200,
+    "dt": 0.01,
+    "soliton_amp": 1.0,
+    "g": -1.0,
+    "mass_drift": 4.1300296516055823e-14,
+    "energy_drift": 0.0033981204207126476,
+    "centre_amplitude_end": 1.000869283785115,
+    "centre_amplitude_error": 0.0008692837851149715,
+    "width_end": 2.578125,
+    "width_theory": 2.633915793849633,
+    "persistent": true,
+    "T": 2.0
+   },
+   "keys": [
+    "P",
+    "amplitude_persists",
+    "energy_stable",
+    "mass_conserved",
+    "persistent_flag",
+    "width_matches"
+   ]
+  },
+  {
+   "topic": "T9",
+   "program": "t09_opgroup",
+   "result": {
+    "kind": "metaop",
+    "mode": "group",
+    "loss0": "1/72",
+    "group_invariant": true,
+    "group_size": 5,
+    "noether_residual": "0",
+    "noether_zero": true,
+    "noether_orbit_avg_residual": "0",
+    "orbit_avg_noether_zero": true,
+    "grad_inner_product_match": true,
+    "grad_ratio_orbit_vs_full": 1.0,
+    "loss_plain_5": 0.0005648437,
+    "loss_orbavg_5": 0.0005648437,
+    "loss_plain_end": 0.0,
+    "loss_orbavg_end": 0.0
+   },
+   "keys": [
+    "G",
+    "gradient_verified",
+    "loss_invariant",
+    "noether_zero",
+    "orbit_average_zero",
+    "parallel_equals_serial"
+   ]
+  },
+  {
+   "topic": "T10",
+   "program": "t10_distill",
+   "result": {
+    "kind": "slaving",
+    "mode": "distill",
+    "eps": 1e-06,
+    "rows": [
+     {
+      "eta_over_lambda": 0.3,
+      "rho_offline": 0.7,
+      "iters_offline": 39,
+      "iters_online": 48,
+      "speed_ratio": 1.2307692307692308,
+      "extra_rate": "多項式因子 t·ρ^t"
+     },
+     {
+      "eta_over_lambda": 0.5,
+      "rho_offline": 0.5,
+      "iters_offline": 20,
+      "iters_online": 25,
+      "speed_ratio": 1.25,
+      "extra_rate": "多項式因子 t·ρ^t"
+     },
+     {
+      "eta_over_lambda": 0.7,
+      "rho_offline": 0.30000000000000004,
+      "iters_offline": 12,
+      "iters_online": 15,
+      "speed_ratio": 1.25,
+      "extra_rate": "多項式因子 t·ρ^t"
+     }
+    ],
+    "max_speed_ratio": 1.25,
+    "same_speed": true,
+    "cost_per_step": "O(d) 兩者相同"
+   },
+   "keys": [
+    "D",
+    "offline_faster",
+    "ratio_bounded",
+    "same_speed"
+   ]
+  },
+  {
+   "topic": "T11",
+   "program": "t11_mem4x",
+   "result": {
+    "kind": "metaindex",
+    "mode": "compress",
+    "n": 48,
+    "blocks": 4,
+    "params_full": 2304,
+    "params_block": 576,
+    "compression_exact": 4.0,
+    "capacity_full": 7,
+    "capacity_block_single": 2,
+    "capacity_block_total": 8,
+    "block_structure_verified": true,
+    "capacity_linearity": 1.1428571428571428,
+    "capacity_per_param_full": 0.0030381944444444445,
+    "capacity_per_param_block": 0.013888888888888888,
+    "capacity_per_param_gain": 4.571428571428571
+   },
+   "keys": [
+    "X",
+    "block_structure",
+    "capacity_gain",
+    "capacity_linear",
+    "parameters_quarter"
+   ]
+  },
+  {
+   "topic": "T12",
+   "program": "t12_lattice",
+   "result": {
+    "kind": "lattice",
+    "mode": "jet",
+    "depth": 5,
+    "order": 6,
+    "jet": [
+     "0",
+     "1",
+     "5",
+     "30",
+     "210",
+     "1650",
+     "14175"
+    ],
+    "direct": [
+     "0",
+     "1",
+     "5",
+     "30",
+     "210",
+     "1650",
+     "14175"
+    ],
+    "residual_zero": true,
+    "degree": 32,
+    "jet_evaluations_memo": 5,
+    "jet_evaluations_naive": 32,
+    "saving_factor": 6.4
+   },
+   "keys": [
+    "J",
+    "degree",
+    "jets_match",
+    "memo_saves"
+   ]
+  },
+  {
+   "topic": "T13",
+   "program": "t13_invariant",
+   "result": {
+    "kind": "metaindex",
+    "mode": "projection",
+    "A": {
+     "n": 8,
+     "charpoly": [
+      "1",
+      "0",
+      "-10",
+      "0",
+      "29",
+      "-8",
+      "-28",
+      "16",
+      "0"
+     ],
+     "spanning_trees": "72",
+     "cycle_rank": 3,
+     "edges": 10
+    },
+    "B": {
+     "n": 8,
+     "charpoly": [
+      "1",
+      "0",
+      "-10",
+      "0",
+      "29",
+      "-8",
+      "-28",
+      "16",
+      "0"
+     ],
+     "spanning_trees": "72",
+     "cycle_rank": 3,
+     "edges": 10
+    },
+    "C": {
+     "n": 8,
+     "charpoly": [
+      "1",
+      "0",
+      "-10",
+      "0",
+      "27",
+      "-8",
+      "-22",
+      "16",
+      "-3"
+     ],
+     "spanning_trees": "64",
+     "cycle_rank": 3,
+     "edges": 10
+    },
+    "iso_charpoly_equal": true,
+    "iso_trees_equal": true,
+    "iso_cycle_equal": true,
+    "pert_charpoly_changed": true,
+    "pert_trees": "64",
+    "pert_trees_A": "72",
+    "invariants_conserved": true
+   },
+   "keys": [
+    "V",
+    "charpoly_equal",
+    "invariants_conserved",
+    "perturbation_detected",
+    "spanning_trees"
+   ]
+  },
+  {
+   "topic": "T14",
+   "program": "t14_functor",
+   "result": {
+    "kind": "metaop",
+    "mode": "functor",
+    "kernel_invariant": true,
+    "prediction_residual_iso": "0",
+    "prediction_residual_noniso": "17768662861555255/18874846031078328",
+    "alpha_source": [
+     "-1754170/919383",
+     "-461880/306461",
+     "5316620/919383",
+     "3652550/919383",
+     "-4734560/919383"
+    ],
+    "alpha_target": [
+     "-1754170/919383",
+     "-461880/306461",
+     "5316620/919383",
+     "3652550/919383",
+     "-4734560/919383"
+    ],
+    "alpha_equal": true,
+    "kernel_distortion_noniso": "435/4"
+   },
+   "keys": [
+    "F",
+    "alpha_covariant",
+    "iso_residual_zero",
+    "kernel_invariant",
+    "noniso_gap"
+   ]
+  },
+  {
+   "topic": "L",
+   "program": "t15_lever",
+   "result": {
+    "phi": "exp",
+    "order": 10,
+    "A_eq_B": true,
+    "equation_residual_zero": true,
+    "inverse_residual_zero": true,
+    "coeffs": [
+     "0",
+     "1",
+     "1",
+     "3/2",
+     "8/3",
+     "125/24",
+     "54/5",
+     "16807/720",
+     "16384/315",
+     "531441/4480"
+    ],
+    "first_terms": [
+     "1",
+     "1",
+     "3/2",
+     "8/3",
+     "125/24",
+     "54/5"
+    ],
+    "kind": "lever"
+   },
+   "keys": [
+    "CL",
+    "FS",
+    "L",
+    "catalan",
+    "catalan_terms",
+    "equation_residual",
+    "fuss_terms",
+    "inverse_species",
+    "two_algorithms_agree"
+   ]
+  },
+  {
+   "topic": "W",
+   "program": "t16_species",
+   "result": {
+    "n": 6,
+    "sequences": 1296,
+    "distinct_trees": 1296,
+    "cayley": 1296,
+    "roundtrip_ok": true,
+    "bijection_ok": true,
+    "kind": "lever",
+    "mode": "prufer"
+   },
+   "keys": [
+    "EX",
+    "OT",
+    "PB",
+    "bijection",
+    "cayley",
+    "exponential_formula",
+    "otter_holds",
+    "rooted_12",
+    "unrooted_12"
+   ]
+  },
+  {
+   "topic": "N",
+   "program": "t17_nf",
+   "result": {
+    "kind": "nf",
+    "mode": "dedupe",
+    "numbers": 22,
+    "distinct": 16,
+    "aliases": {
+     "2": [
+      "2.1",
+      "2.2"
+     ],
+     "6": [
+      "6.1",
+      "6.2"
+     ],
+     "10": [
+      "10.1",
+      "10.2"
+     ],
+     "12": [
+      "12.1",
+      "12.2",
+      "12.3"
+     ],
+     "13": [
+      "13.1",
+      "13.3"
+     ]
+    },
+    "alias_groups": [
+     {
+      "resolved": "2",
+      "numbers": [
+       "2.1",
+       "2.2"
+      ]
+     },
+     {
+      "resolved": "6",
+      "numbers": [
+       "6.1",
+       "6.2"
+      ]
+     },
+     {
+      "resolved": "10",
+      "numbers": [
+       "10.1",
+       "10.2"
+      ]
+     },
+     {
+      "resolved": "12",
+      "numbers": [
+       "12.1",
+       "12.2",
+       "12.3"
+      ]
+     },
+     {
+      "resolved": "13",
+      "numbers": [
+       "13.1",
+       "13.3"
+      ]
+     }
+    ],
+    "hashes": {
+     "1.2": "fcb8dcb052328587",
+     "1.3": "45379c5f3c5dcc3a",
+     "2": "bf1a571e40d419f5",
+     "3": "e1d4083fef754a3b",
+     "5.1": "e8d09c1b1b595c7c",
+     "5.2": "b18eb534b7177576",
+     "6": "fb22c13aa44beb12",
+     "7": "43ebb231a68a4b01",
+     "8": "35fc5a59c62ac82a",
+     "9": "eb2a8278fcf497f7",
+     "10": "27ac00127cc168c0",
+     "11": "a2c591c8112a6cea",
+     "12": "9aa5e25d802e5dc0",
+     "13": "61b5a76fd8664416",
+     "14": "486e0e6975b0893a",
+     "15.2": "c9a70340844832f1"
+    }
+   },
+   "keys": [
+    "D",
+    "E",
+    "H1",
+    "H2",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "aliasing",
+    "different_hash",
+    "distinct_forms",
+    "exact_enum",
+    "integer_count",
+    "numbers_resolved",
+    "order_decider",
+    "poly_identity",
+    "rat_identity",
+    "self_equal",
+    "spectral_decider"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "topic": "T1",
+   "program": "t01_metaop",
+   "claims": 5,
+   "failed": [],
+   "forms": [
+    "metaop"
+   ]
+  },
+  {
+   "topic": "T2",
+   "program": "t02_metaindex",
+   "claims": 5,
+   "failed": [],
+   "forms": [
+    "metaindex"
+   ]
+  },
+  {
+   "topic": "T3",
+   "program": "t03_slaving",
+   "claims": 4,
+   "failed": [],
+   "forms": [
+    "slaving"
+   ]
+  },
+  {
+   "topic": "T4",
+   "program": "t04_coverage",
+   "claims": 4,
+   "failed": [],
+   "forms": [
+    "coverage"
+   ]
+  },
+  {
+   "topic": "T5",
+   "program": "t05_hamgeom",
+   "claims": 5,
+   "failed": [],
+   "forms": [
+    "metaop"
+   ]
+  },
+  {
+   "topic": "T6",
+   "program": "t06_rulelearn",
+   "claims": 4,
+   "failed": [],
+   "forms": [
+    "coverage"
+   ]
+  },
+  {
+   "topic": "T7",
+   "program": "t07_causnf",
+   "claims": 5,
+   "failed": [],
+   "forms": [
+    "causnf"
+   ]
+  },
+  {
+   "topic": "T8",
+   "program": "t08_pulse",
+   "claims": 5,
+   "failed": [],
+   "forms": [
+    "slaving"
+   ]
+  },
+  {
+   "topic": "T9",
+   "program": "t09_opgroup",
+   "claims": 5,
+   "failed": [],
+   "forms": [
+    "metaop"
+   ]
+  },
+  {
+   "topic": "T10",
+   "program": "t10_distill",
+   "claims": 3,
+   "failed": [],
+   "forms": [
+    "slaving"
+   ]
+  },
+  {
+   "topic": "T11",
+   "program": "t11_mem4x",
+   "claims": 4,
+   "failed": [],
+   "forms": [
+    "metaindex"
+   ]
+  },
+  {
+   "topic": "T12",
+   "program": "t12_lattice",
+   "claims": 3,
+   "failed": [],
+   "forms": [
+    "lattice"
+   ]
+  },
+  {
+   "topic": "T13",
+   "program": "t13_invariant",
+   "claims": 4,
+   "failed": [],
+   "forms": [
+    "metaindex"
+   ]
+  },
+  {
+   "topic": "T14",
+   "program": "t14_functor",
+   "claims": 4,
+   "failed": [],
+   "forms": [
+    "metaop"
+   ]
+  },
+  {
+   "topic": "L",
+   "program": "t15_lever",
+   "claims": 6,
+   "failed": [],
+   "forms": [
+    "lever"
+   ]
+  },
+  {
+   "topic": "W",
+   "program": "t16_species",
+   "claims": 6,
+   "failed": [],
+   "forms": [
+    "lever"
+   ]
+  },
+  {
+   "topic": "N",
+   "program": "t17_nf",
+   "claims": 11,
+   "failed": [],
+   "forms": [
+    "nf"
+   ]
+  }
+ ],
+ "crosscheck": [
+  {
+   "topic": "T1",
+   "quantity": "ad 的譜 = 差集",
+   "key": "charpoly_matches_spec_diff",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T1"
+  },
+  {
+   "topic": "T1",
+   "quantity": "李代數同態殘差 = 0",
+   "key": "lie_homomorphism_residual_zero",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T1"
+  },
+  {
+   "topic": "T1",
+   "quantity": "算子空間維度 = n²",
+   "key": "dim",
+   "dsl": 25,
+   "python": 25,
+   "expected": 25.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "dim End(V) = n²"
+  },
+  {
+   "topic": "T2",
+   "quantity": "同構橋 recall = 1",
+   "key": "recall_iso_bridge",
+   "dsl": 1.0,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T2"
+  },
+  {
+   "topic": "T2",
+   "quantity": "兩層索引 exact",
+   "key": "two_level_exact",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T2"
+  },
+  {
+   "topic": "T2",
+   "quantity": "符號數 = 2⁶",
+   "key": "n_symbols",
+   "dsl": 64,
+   "python": 64,
+   "expected": 64.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "F₂⁶"
+  },
+  {
+   "topic": "T3",
+   "quantity": "叉式分岔 x* = √(λγ)",
+   "key": "rows[2].x_star_theory",
+   "dsl": 12.649110640673518,
+   "python": 12.649110640673518,
+   "expected": 12.649110640673518,
+   "tol": 1e-09,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "絕熱消去"
+  },
+  {
+   "topic": "T3",
+   "quantity": "奴役誤差 × γ ∈ (0.3,0.8)",
+   "key": "rows[2].slave_error_times_gamma",
+   "dsl": 0.5031294827544919,
+   "python": 0.5031294827544919,
+   "expected": 0.5,
+   "tol": 0.3,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T3：誤差 = O(1/γ)"
+  },
+  {
+   "topic": "T3",
+   "quantity": "慢／快時間尺度 ≍ γ/2",
+   "key": "rows[2].time_scale_ratio",
+   "dsl": 77.98734120645993,
+   "python": 77.98734120645993,
+   "expected": 80.0,
+   "tol": 5.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "線性化譜"
+  },
+  {
+   "topic": "T4",
+   "quantity": "ε = 0.25, d = 2 的網格 = ⌈1/ε⌉²",
+   "key": "grid_size",
+   "dsl": 16,
+   "python": 16,
+   "expected": 16.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T4"
+  },
+  {
+   "topic": "T4",
+   "quantity": "網格未覆蓋點 = 0",
+   "key": "grid_uncovered_points",
+   "dsl": 0,
+   "python": 0,
+   "expected": 0.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T4"
+  },
+  {
+   "topic": "T5",
+   "quantity": "辛矩陣 det = 1",
+   "key": "sp_check.fib.det",
+   "dsl": "1",
+   "python": "1",
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "Sp(2,Z)"
+  },
+  {
+   "topic": "T5",
+   "quantity": "非辛候選被拒",
+   "key": "sp_check.half.symplectic",
+   "dsl": false,
+   "python": false,
+   "expected": 0.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T5"
+  },
+  {
+   "topic": "T5",
+   "quantity": "簡諧 ω² = 1",
+   "key": "linear_harmonic.omega_sq",
+   "dsl": "1",
+   "python": "1",
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "det Hess = 1"
+  },
+  {
+   "topic": "T6",
+   "quantity": "|VS| after 1 = 11",
+   "key": "version_space_sizes[0]",
+   "dsl": 11,
+   "python": 11,
+   "expected": 11.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T6"
+  },
+  {
+   "topic": "T6",
+   "quantity": "|VS| after 2 = 1",
+   "key": "version_space_sizes[1]",
+   "dsl": 1,
+   "python": 1,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T6"
+  },
+  {
+   "topic": "T6",
+   "quantity": "留出準確率 = 1",
+   "key": "held_out_accuracy",
+   "dsl": 1.0,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T6"
+  },
+  {
+   "topic": "T7",
+   "quantity": "聯合分佈歸一",
+   "key": "joint_sum",
+   "dsl": "1",
+   "python": "1",
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "機率公理"
+  },
+  {
+   "topic": "T7",
+   "quantity": "do 演算殘差 = 0",
+   "key": "do_residual",
+   "dsl": "0",
+   "python": "0",
+   "expected": 0.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T7"
+  },
+  {
+   "topic": "T7",
+   "quantity": "CPDAG 與真值相符",
+   "key": "cpdag_matches_truth",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T7"
+  },
+  {
+   "topic": "T8",
+   "quantity": "L² 質量漂移 < 1e−10",
+   "key": "mass_drift",
+   "dsl": 4.1300296516055823e-14,
+   "python": 4.1300296516055823e-14,
+   "expected": 0.0,
+   "tol": 1e-10,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "么正性"
+  },
+  {
+   "topic": "T8",
+   "quantity": "中心振幅誤差 < 1e−2",
+   "key": "centre_amplitude_error",
+   "dsl": 0.0008692837851149715,
+   "python": 0.0008692837851149715,
+   "expected": 0.0,
+   "tol": 0.01,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "孤子本徵態"
+  },
+  {
+   "topic": "T9",
+   "quantity": "Noether 殘差 = 0",
+   "key": "noether_residual",
+   "dsl": "0",
+   "python": "0",
+   "expected": 0.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T9"
+  },
+  {
+   "topic": "T9",
+   "quantity": "軌道平均 Noether = 0",
+   "key": "noether_orbit_avg_residual",
+   "dsl": "0",
+   "python": "0",
+   "expected": 0.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T9"
+  },
+  {
+   "topic": "T9",
+   "quantity": "並行／串行梯度比 = 1",
+   "key": "grad_ratio_orbit_vs_full",
+   "dsl": 1.0,
+   "python": 1.0,
+   "expected": 1.0,
+   "tol": 1e-09,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T9"
+  },
+  {
+   "topic": "T10",
+   "quantity": "在線迭代數比 ≤ 2",
+   "key": "max_speed_ratio",
+   "dsl": 1.25,
+   "python": 1.25,
+   "expected": 1.25,
+   "tol": 0.75,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T10"
+  },
+  {
+   "topic": "T10",
+   "quantity": "同速旗標",
+   "key": "same_speed",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T10"
+  },
+  {
+   "topic": "T11",
+   "quantity": "參數壓縮比 = 4",
+   "key": "compression_exact",
+   "dsl": 4.0,
+   "python": 4.0,
+   "expected": 4.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T11"
+  },
+  {
+   "topic": "T11",
+   "quantity": "容量／參數增益 > 3.5",
+   "key": "capacity_per_param_gain",
+   "dsl": 4.571428571428571,
+   "python": 4.571428571428571,
+   "expected": 4.0,
+   "tol": 1.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T11"
+  },
+  {
+   "topic": "T11",
+   "quantity": "塊結構驗證",
+   "key": "block_structure_verified",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T11"
+  },
+  {
+   "topic": "T12",
+   "quantity": "噴遞歸 = 符號展開",
+   "key": "residual_zero",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "Faà di Bruno"
+  },
+  {
+   "topic": "T12",
+   "quantity": "複合次數 = 2⁵",
+   "key": "degree",
+   "dsl": 32,
+   "python": 32,
+   "expected": 32.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "deg(g^∘5) = 2⁵"
+  },
+  {
+   "topic": "T13",
+   "quantity": "同構下不變量守恆",
+   "key": "invariants_conserved",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T13"
+  },
+  {
+   "topic": "T13",
+   "quantity": "生成樹數（同構）",
+   "key": "A.spanning_trees",
+   "dsl": "72",
+   "python": "72",
+   "expected": 72.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "Kirchhoff"
+  },
+  {
+   "topic": "T13",
+   "quantity": "擾動被偵測",
+   "key": "pert_charpoly_changed",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T13"
+  },
+  {
+   "topic": "T14",
+   "quantity": "核不變",
+   "key": "kernel_invariant",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T14"
+  },
+  {
+   "topic": "T14",
+   "quantity": "α 協變",
+   "key": "alpha_equal",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T14"
+  },
+  {
+   "topic": "T14",
+   "quantity": "等距殘差 = 0",
+   "key": "prediction_residual_iso",
+   "dsl": "0",
+   "python": "0",
+   "expected": 0.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 T14"
+  },
+  {
+   "topic": "L",
+   "quantity": "槓桿 A ≡ B",
+   "key": "A_eq_B",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 L"
+  },
+  {
+   "topic": "L",
+   "quantity": "方程殘差 = 0",
+   "key": "equation_residual_zero",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 L"
+  },
+  {
+   "topic": "L",
+   "quantity": "逆物種殘差 = 0",
+   "key": "inverse_residual_zero",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "定理 L"
+  },
+  {
+   "topic": "W",
+   "quantity": "Prüfer 雙射",
+   "key": "bijection_ok",
+   "dsl": true,
+   "python": true,
+   "expected": 1.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "Cayley 公式的範疇化見證"
+  },
+  {
+   "topic": "W",
+   "quantity": "標號樹數 = 6⁴",
+   "key": "distinct_trees",
+   "dsl": 1296,
+   "python": 1296,
+   "expected": 1296,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "Cayley"
+  },
+  {
+   "topic": "N",
+   "quantity": "舊編號 → 規範形式",
+   "key": "distinct",
+   "dsl": 16,
+   "python": 16,
+   "expected": 16.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "§0 編號裁決"
+  },
+  {
+   "topic": "N",
+   "quantity": "編號總數",
+   "key": "numbers",
+   "dsl": 22,
+   "python": 22,
+   "expected": 22.0,
+   "tol": 0.0,
+   "dsl_vs_analytic": true,
+   "python_vs_dsl": true,
+   "three_track_ok": true,
+   "basis": "使用者清單"
+  }
+ ],
+ "nfs": {
+  "T1": {
+   "hash": "5179d6f6d8929775",
+   "decide": "poly_identity",
+   "title": "元算子伴隨、元流形與函數空間泛化"
+  },
+  "T2": {
+   "hash": "44b3f64b01eec3ef",
+   "decide": "exact_enum",
+   "title": "元符號、元索引—神經橋接與檢索泛化"
+  },
+  "T3": {
+   "hash": "070f91118f76abe3",
+   "decide": "order",
+   "title": "序參量—快內慢外奴役迴圈的元整合"
+  },
+  "T4": {
+   "hash": "122abb338d6bc010",
+   "decide": "integer_count",
+   "title": "元合成環境多樣性覆蓋"
+  },
+  "T5": {
+   "hash": "fb634b995edcc81e",
+   "decide": "spectral",
+   "title": "哈密頓幾何類結構同構泛化"
+  },
+  "T6": {
+   "hash": "ffdf6df6db4138a9",
+   "decide": "exact_enum",
+   "title": "規則神經學習與程序通用化"
+  },
+  "T7": {
+   "hash": "9d6083dede815e5b",
+   "decide": "exact_enum",
+   "title": "可驗證因果正規範形邏輯學習"
+  },
+  "T8": {
+   "hash": "04252c1dfb4c84b5",
+   "decide": "exact_enum",
+   "title": "持續活性神經量子連續場脈衝態"
+  },
+  "T9": {
+   "hash": "a230b0953864dd6a",
+   "decide": "poly_identity",
+   "title": "算子群與拉格朗日力並行訓練"
+  },
+  "T10": {
+   "hash": "eafd90b4137d9f8e",
+   "decide": "order",
+   "title": "在線與離線同速蒸餾混合訓練"
+  },
+  "T11": {
+   "hash": "2326da63ba7f8043",
+   "decide": "integer_count",
+   "title": "記憶容量 4 倍增與結構化壓縮"
+  },
+  "T12": {
+   "hash": "96ee892c6e121e13",
+   "decide": "poly_identity",
+   "title": "神經晶格跨疊噴式遞歸"
+  },
+  "T13": {
+   "hash": "e012089de174e6e3",
+   "decide": "integer_count",
+   "title": "知識投映不變量跨系統守恆"
+  },
+  "T14": {
+   "hash": "ed3dbc00bc633b43",
+   "decide": "exact_enum",
+   "title": "域擴展函子高階學習核"
+  },
+  "L1.2": {
+   "hash": "fcb8dcb052328587",
+   "decide": "poly_identity",
+   "title": "Neumann 級數 = 跨代記憶的母函數"
+  },
+  "L1.3": {
+   "hash": "45379c5f3c5dcc3a",
+   "decide": "exact_enum",
+   "title": "近親係數的路徑公式"
+  },
+  "L2": {
+   "hash": "bf1a571e40d419f5",
+   "decide": "poly_identity",
+   "title": "平面與有根樹的母函數（LagRange–Bürmann 反演）"
+  },
+  "L3": {
+   "hash": "e1d4083fef754a3b",
+   "decide": "exact_enum",
+   "title": "譜系樹分支大小母函數（尺寸偏倚恆等式）"
+  },
+  "L5.1": {
+   "hash": "e8d09c1b1b595c7c",
+   "decide": "integer_count",
+   "title": "四配子檢定"
+  },
+  "L5.2": {
+   "hash": "b18eb534b7177576",
+   "decide": "exact_enum",
+   "title": "連鎖不平衡的幾何衰減"
+  },
+  "L6": {
+   "hash": "fb22c13aa44beb12",
+   "decide": "poly_identity",
+   "title": "樹上 ANOVA 恆等式"
+  },
+  "L7": {
+   "hash": "43ebb231a68a4b01",
+   "decide": "integer_count",
+   "title": "突變起源譜系樹的長度–頻譜對偶"
+  },
+  "L8": {
+   "hash": "35fc5a59c62ac82a",
+   "decide": "exact_enum",
+   "title": "金曼溯祖樹"
+  },
+  "L9": {
+   "hash": "eb2a8278fcf497f7",
+   "decide": "spectral",
+   "title": "漂變分支長度分佈（Wright–Fisher → 擴散）"
+  },
+  "L10": {
+   "hash": "27ac00127cc168c0",
+   "decide": "exact_enum",
+   "title": "多合併溯祖樹（Λ-溯祖）"
+  },
+  "L11": {
+   "hash": "a2c591c8112a6cea",
+   "decide": "integer_count",
+   "title": "Yule 純生樹（訓練根譜分枝樹）"
+  },
+  "L12": {
+   "hash": "9aa5e25d802e5dc0",
+   "decide": "integer_count",
+   "title": "標號 EGF 字典（遺傳系統分類譜系樹）"
+  },
+  "L13": {
+   "hash": "61b5a76fd8664416",
+   "decide": "integer_count",
+   "title": "有向矩陣樹定理（譜系樹與網狀演化樹）"
+  },
+  "L14": {
+   "hash": "486e0e6975b0893a",
+   "decide": "spectral",
+   "title": "線性化特徵譜分枝樹"
+  },
+  "L15.2": {
+   "hash": "c9a70340844832f1",
+   "decide": "exact_enum",
+   "title": "祖先過程 / 記憶半衰期"
+  }
+ },
+ "summary": {
+  "programs": 17,
+  "claims": 83,
+  "claims_failed": 0,
+  "three_track_passed": 45,
+  "three_track_total": 45,
+  "nf_records": 30,
+  "forms6": 6,
+  "forms_total": 45,
+  "seconds": 4.67
+ }
+}

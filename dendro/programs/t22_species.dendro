@@ -1,0 +1,34 @@
+# T22 平面與有根樹母函數 / plane and rooted tree generating functions
+# 形式: D4 species  L1 claim  D5 |>  L2 forall
+
+species S = X * SEQ(S) order 12
+species M = 1 + X * M + X * X * M * M order 12
+species B = X + B * B order 12
+
+claim plane_trees := S[5] == 14 && S[6] == 42 && S[7] == 132
+claim motzkin := M[4] == 9 && M[5] == 21 && M[6] == 51
+claim binary_plane := B[4] == 5 && B[5] == 14 && B[6] == 42
+
+# 奇異點由反函數臨界點給出：x(B) = (B-1)/B^2, x'(B)=0 => B=2, rho=1/4
+let comp = companion([0.0, -2.0])
+let roots = comp |> eig
+let Bstar = max(map(real, roots))
+let rho = (Bstar - 1) / (Bstar * Bstar)
+claim singularity_radius := abs(rho - 0.25) < 1e-12
+
+# Lagrange 反演 + 奇異性分析: a_n ~ n^{-3/2} rho^{-n} / sqrt(pi)
+let n = 200
+let an = comb(2 * n, n) / (n + 1)
+let Cest = an * (n ^ 1.5) * (rho ^ n)
+claim lagrange_constant := abs(Cest - 1 / sqrt(pi)) < 0.01
+
+# 成長率: 係數比值趨近 1/rho = 4
+claim growth_ratio := abs(S[11] / S[10] - 4) < 1.1
+
+# 係數皆為正（母函數的組合意義在每一步都保持）
+forall k in [0, 1, 2, 3, 4, 5, 6, 7] { B[k] >= 0 }
+
+# ---- 交叉驗證輸出 ----
+let out_rho = rho
+let out_lagrange_err = abs(Cest - 1 / sqrt(pi))
+let out_catalan = S[6]

@@ -1,0 +1,7 @@
+# T12 家族因子-込代：代際算子特徵值 {1, 1/2}、血統折半、祖先數
+evotree FM := mode family gens 12
+claim halving_exact := FM.ancestry_exact_halving == true
+claim slope_minus_one := FM.log2_slope > -1.0001 && FM.log2_slope < -0.9999
+claim decay_half := FM.decay_rate == 0.5
+claim trajectory := FM.trajectory_matches == true
+claim collision := FM.collision_observed == true

@@ -1,0 +1,32 @@
+# T21 動態子樹交叉 / dynamic subtree crossover
+# 形式: D1 tree  D9 evolve  D2 walk  L1 claim
+
+tree T1 = {1 | {2 | 3}}
+tree T2 = {{4 | 5} | 6}
+
+# 子樹交叉是封閉運算：結果仍是合法樹
+let C = cross(T1, T2, 7)
+claim crossover_closed := size(C) >= 1 && size(C) <= size(T1) + size(T2) - 1
+claim parents_intact := size(T1) == 5 && size(T2) == 5
+
+# 結構共享替換的尺寸律: 換掉整棵樹 => 子代 = 被換入的子樹
+let same = cross(T1, T1, 3)
+claim size_law_root := size(same) == size(T1)
+
+# 交叉冗餘：不同 (p,q) 配對會收斂到同一個子代（去重的必要性）
+let kids = walk postorder T1 as V { if V.arity == 0 then 1 else 1 + sum(V.kids) }
+claim walk_agrees := kids == size(T1)
+
+# D9: 以子樹交叉演化族群，適應度偏好 9 個節點
+evolve pop_cross pop=14 gens=12 seed=11 rate=0.2 select=tournament mutate=subtree cross=subtree {
+  fitness = \t -> -abs(size(t) - 9)
+}
+claim evolve_improves := pop_cross.best_fitness > -3
+claim pop_diversity_shrinks := pop_cross.diversity_entropy[0] > pop_cross.diversity_entropy[11] - 0.5
+
+# ---- 交叉驗證輸出 ----
+let out_child_size = size(C)
+let out_parent_size = size(T1)
+let out_best_size = size(pop_cross.best)
+let out_best_fitness = pop_cross.best_fitness
+let out_entropy_start = pop_cross.diversity_entropy[0]

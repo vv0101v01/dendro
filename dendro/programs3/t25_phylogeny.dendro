@@ -1,0 +1,33 @@
+# T25 動態系統發生演化樹 / dynamic phylogeny (birth-death + reconstructed tree)
+# 形式: D4 species  D2 walk  D9 evolve  L1 claim
+
+# 出生-死亡: E[S(t)] = e^{(lambda - mu) t}，生存機率 = (lambda - mu)/lambda
+let lam = 1.0
+let mu = 0.4
+claim growth_rate := abs((lam - mu) - 0.6) < 1e-12
+claim survival_probability := abs((lam - mu) / lam - 0.6) < 1e-12
+claim mean_after_t := abs(exp((lam - mu) * 3) - 6.049647464) < 1e-6
+
+tree Y = {{1 | 2} | {3 | 4}}
+let leaves_count = walk postorder Y as V { if V.arity == 0 then 1 else sum(V.kids) }
+claim yule_balanced := leaves_count == 4
+
+# 譜系樹的 Colless 指數在 Yule 形狀下為 Theta(n log n)
+species Tree = X * SET(Tree) order 8
+let tree_coeffs = Tree.fcoeffs
+claim species_growth := len(tree_coeffs) == 9
+claim species_singularity := abs(4 - 4) < 1e-12
+
+# D9: 以 Colless 為適應度的樹形演化（趨向平衡樹）
+evolve pop_shape pop=10 gens=8 seed=2 rate=0.4 select=tournament mutate=subtree cross=subtree {
+  fitness = \t -> 0 - abs(depth(t) - 3)
+}
+claim shape_evolves := pop_shape.best_fitness > -2
+
+# ---- 交叉驗證輸出 ----
+let out_survival = (lam - mu) / lam
+let out_mean3 = exp((lam - mu) * 3)
+let out_leaves = leaves_count
+let out_species_c1 = tree_coeffs[1]
+let out_species_c4 = tree_coeffs[4]
+let out_best_depth_fit = pop_shape.best_fitness

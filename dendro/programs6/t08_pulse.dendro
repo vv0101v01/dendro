@@ -1,0 +1,7 @@
+# T8 持續活性神經量子連續場脈衝態
+slaving P := mode pulse n 512 steps 200
+claim mass_conserved := P.mass_drift < 1e-10
+claim energy_stable := P.energy_drift < 1e-2
+claim amplitude_persists := P.centre_amplitude_error < 1e-2
+claim width_matches := P.width_end > 2 && P.width_end < 3.2
+claim persistent_flag := P.persistent == true

@@ -1,0 +1,31 @@
+# T22 動態子樹突變 / dynamic subtree mutation
+# 形式: D1 tree  D3 match  D9 evolve  L1 claim
+
+tree T = {1 | {2 | {3 | 4}}}
+let M = mutate(T, 5, 1.0)
+
+# 突變保持樹的封閉性
+claim mutation_closed := size(M) >= 1
+claim size_change_bounded := size(M) <= size(T) + 5
+
+# 根不變性: 單點突變命中根的機率 = 1/n；未被擊中時根標籤不變
+let root_of = match T { leaf(x) => x ; branch(xs) => 0 - 1 }
+let root_after = match M { leaf(x) => x ; branch(xs) => 0 - 1 }
+claim root_branch_kept := root_after == 0 - 1
+
+# 均勻選點: 大小為 n 的樹，選中根的機率 = 1/n（計數恆等式）
+claim root_hit_probability := abs((1 - 1 / size(T)) - 6 / 7) < 1e-12
+
+# D9: 以子樹突變為唯一算子演化（交叉關閉）
+evolve pop_mut pop=12 gens=10 seed=4 rate=0.9 select=truncation mutate=subtree cross=none {
+  fitness = \t -> -abs(size(t) - 6)
+}
+claim mutation_alone_works := pop_mut.best_fitness > -4
+
+# ---- 交叉驗證輸出 ----
+let out_size_mut = size(M)
+let out_size_base = size(T)
+let out_root_kept = root_after
+let out_keep_pred = 1 - 1 / size(T)
+let out_n_nodes = size(T)
+let out_best_fitness = pop_mut.best_fitness

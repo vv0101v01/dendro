@@ -1,0 +1,6 @@
+# H6 稀疏加速器：結構化稀疏的功效能
+sparsity S := n 512 density 0.25 overhead 1.6
+claim ops_quarter := S.ops_sparse * 4 == S.ops_dense
+claim roofline_gain := S.speedup_roofline > 2.0
+claim becomes_memory_bound := S.memory_bound_sparse
+claim energy_gain := S.energy_ratio < 0.5

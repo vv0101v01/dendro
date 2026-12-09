@@ -1,0 +1,6 @@
+# T11 記憶容量 4 倍增與結構化壓縮
+metaindex X := mode compress n 48 blocks 4
+claim parameters_quarter := X.compression_exact == 4
+claim block_structure := X.block_structure_verified == true
+claim capacity_gain := X.capacity_per_param_gain > 3.5
+claim capacity_linear := X.capacity_linearity > 1 && X.capacity_linearity < 1.5

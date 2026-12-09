@@ -1,0 +1,7 @@
+# T6 張量譜樹：多線性截斷誤差恆等式 ‖T − P_r T‖² = Σ_{i>r} σ_i²
+dynspec TS := mode tensor cut 1
+claim truncation_identity := TS.error_residual < 1e-9
+claim rank_bound := TS.rank_bound_holds == true
+claim rank_one_flat := TS.rank_one_is_rank_one == true
+claim cp_rank_two := TS.cp_rank == 2
+claim sigma_shrinks := TS.sigma[0] > TS.sigma[1]

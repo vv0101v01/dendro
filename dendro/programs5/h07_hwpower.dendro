@@ -1,0 +1,7 @@
+# H7 硬體配合／功效能：縮減樹 arity 最佳化 a* = 1 + sqrt(1 + c_msg/c_x)
+hwpower HP := n 1048576 arity 16 cx 3 payload 8 header 25
+claim golden_matches_closed := HP.golden_residual < 1e-6
+claim integer_near := HP.integer_offset < 0.5
+claim saving := HP.saving_ratio > 0.3
+claim depth_reduced := HP.depth_at_best < HP.depth_binary
+claim dvfs_optimal := HP.dvfs_v_star > 0.3 && HP.dvfs_v_star < 1.2

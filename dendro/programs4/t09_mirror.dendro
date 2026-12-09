@@ -1,0 +1,7 @@
+# T9 同調鏡像對稱：週期 ↔ 模形式 ↔ Fourier–Mukai
+mirror K := order 10
+claim picard_fuchs_derived := K.ode_residual_max < 1e-24
+claim jacobi_theta := K.jacobi_theta_identity
+claim lambda_integral := K.lambda_is_integral
+claim fm_square := K.fm_is_minus_I
+claim s_involution := K.s_involution

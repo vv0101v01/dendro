@@ -1,0 +1,5 @@
+# T10 在線與離線同速蒸餾混合訓練
+slaving D := mode distill
+claim same_speed := D.same_speed == true
+claim ratio_bounded := D.max_speed_ratio < 2
+claim offline_faster := D.rows[1].iters_offline < D.rows[1].iters_online

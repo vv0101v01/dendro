@@ -1,0 +1,10 @@
+# 鏈 A 第二段：定理 A1 → 定理 A2（演化：γ⁻² 修正場）→ 演算法 A2（一維替代二維）
+theorem T2 := mode cert id=A2
+algo G2 := mode apply id=A2
+claim improves_tracking := T2.cert.improves == true
+claim fixed_point_unbiased := T2.cert.fixed_point_unbiased == true
+claim gain_gamma40 := G2.improvement[0] > 40.0
+claim gain_gamma640 := G2.improvement[2] > 640.0
+claim gain_scales := G2.improvement[2] > G2.improvement[0]
+claim fixed_point_160 := G2.x_end[1] > 12.6
+claim fixed_point_160_hi := G2.x_end[1] < 12.7

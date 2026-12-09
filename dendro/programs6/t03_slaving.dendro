@@ -1,0 +1,6 @@
+# T3 序參量-快內慢外奴役迴圈元整合
+slaving S := mode slaving
+claim pitchfork_theory := S.rows[2].rel_err_vs_theory < 1e-5
+claim slave_error_locality := S.rows[2].slave_error_times_gamma > 0.3 && S.rows[2].slave_error_times_gamma < 0.8
+claim time_scale_separation := S.rows[2].time_scale_ratio > 50
+claim loop_converged := S.slaving_loop_converged == true

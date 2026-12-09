@@ -1,0 +1,7 @@
+# T8 譜聚類樹：Fiedler 掃描切割與 Cheeger 不等式
+dynspec CL := mode cluster clique 5
+claim cheeger_bound := CL.cheeger_holds == true
+claim blocks_balanced := CL.block_sizes[0] == CL.block_sizes[1]
+claim recursion_improves := CL.recursion_improves == true
+claim lambda2_small := CL.lambda2 < 0.5
+claim cheeger_positive := CL.cheeger_h > 0

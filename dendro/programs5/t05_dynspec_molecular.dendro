@@ -1,0 +1,7 @@
+# T5 動態分子圖遞迴譜分解樹：Hückel 譜、路徑閉式、加鍵單調性
+dynspec MO := mode molecular n 6
+claim closed_form_exact := MO.closed_form_gap < 1e-12
+claim recursion_agrees := MO.poly_agree == true
+claim branched_agrees := MO.branched_poly_agree == true
+claim laplacian_monotone := MO.interlacing_after_edge == true
+claim huckel_positive := MO.huckel_energy > 0

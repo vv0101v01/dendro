@@ -1,0 +1,31 @@
+# T24 條件非滅絕極限樹 / conditional non-extinction limit tree
+# 形式: L1 claim  L2 forall  D6 orbit  D4 species  D3 match
+
+# 臨界 Galton-Watson (1/3,1/3,1/3): 滅絕機率 q_{t+1} = f(q_t)
+let p = [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+let f = \s -> p[0] + p[1] * s + p[2] * s * s
+let surv = \nn -> orbit q' = f(q) from 0 steps nn watch 1 - q
+
+# Yaglom 極限: 存活機率 ~ 2/(sigma^2 n)，此處 sigma^2 = 2/3 ⇒ n*P(alive) -> 3
+claim yaglom_30 := abs(30 * last(surv(30).watch) - 3) < 0.6
+claim yaglom_120 := abs(120 * last(surv(120).watch) - 3) < 0.25
+forall nn in [40, 80, 160, 240] { abs(nn * last(surv(nn).watch) - 3) < 0.55 }
+
+# 條件非滅絕 ⇒ Z_n/n -> Exp(2/sigma^2)；極限樹 = Yule，分支大小 ∝ 1/(k(k+1))
+let clade = \k -> 2 / (k * (k + 1))
+claim clade_normalised := abs(clade(2) - 0.3333333333) < 1e-9
+claim clade_tail := clade(10) < clade(2) && abs(sum(map(clade, range(2, 1000))) - 1) < 0.01
+
+# 極限樹的有根標號結構（Cayley: n^{n-1}）
+species Y = X * SET(Y) order 10
+claim labeled_rooted := abs(Y[4] * 24 - 64) < 1e-9
+
+# 葉/枝分派
+tree LT = {1 | {2 | 3}}
+let arity = match LT { leaf(x) => 0 ; branch(xs) => len(xs) }
+claim limit_tree_shape := arity == 2
+
+# ---- 交叉驗證輸出 ----
+let out_yaglom120 = 120 * last(surv(120).watch)
+let out_clade2 = clade(2)
+let out_surv30 = 30 * last(surv(30).watch)

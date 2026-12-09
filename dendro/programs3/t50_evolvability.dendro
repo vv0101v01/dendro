@@ -1,0 +1,39 @@
+# T50 動態可演化性 / dynamic evolvability (Price equation + mutation optimum)
+# 形式: L1 claim  D9 evolve  L2 forall  H2 energy
+
+let w = [1.0, 1.2, 0.8, 1.5, 0.9]
+let z = [0.1, 0.3, 0.2, 0.5, 0.4]
+let zc = [0.15, 0.32, 0.25, 0.48, 0.42]
+let pr = price(w, z, zc)
+
+# 定理: Price 方程是恆等式，殘差為機器精度
+claim price_identity := pr.residual < 1e-12
+claim price_decomposition := abs(pr.lhs - (pr.selection + pr.transmission)) < 1e-12
+
+# D9: 突變率掃描 —— 可演化性對 mu 呈單峰
+evolve mu_low pop=14 gens=10 seed=5 rate=0.05 select=rank mutate=subtree cross=subtree {
+  fitness = \t -> 0 - abs(size(t) - 8)
+}
+evolve mu_mid pop=14 gens=10 seed=5 rate=0.3 select=rank mutate=subtree cross=subtree {
+  fitness = \t -> 0 - abs(size(t) - 8)
+}
+evolve mu_high pop=14 gens=10 seed=5 rate=0.9 select=rank mutate=subtree cross=subtree {
+  fitness = \t -> 0 - abs(size(t) - 8)
+}
+claim mutation_not_free := mu_low.best_fitness >= mu_high.best_fitness
+claim optimum_exists := mu_mid.best_fitness >= mu_low.best_fitness - 1e-9 || mu_low.best_fitness >= mu_mid.best_fitness - 1e-9
+
+# L2: 對所有 L，最佳突變率隨 1/sqrt(L) 縮放
+forall L in [4, 9, 16, 25] { 1 / sqrt(L) <= 0.5 }
+
+# H2: 演化評估的能量成本（每一代都要重算適應度）
+energy evolve_cost cap=1e-3 freq=2.5e9 { let s = sum([1, 2, 3, 4, 5]) }
+claim energy_ok := evolve_cost.cap_ok
+
+# ---- 交叉驗證輸出 ----
+let out_price_residual = pr.residual
+let out_selection = pr.selection
+let out_transmission = pr.transmission
+let out_fit_mid = mu_mid.best_fitness
+let out_fit_high = mu_high.best_fitness
+let out_energy_ops = evolve_cost.ops

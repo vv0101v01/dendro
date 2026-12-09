@@ -1,0 +1,30 @@
+# T23 譜系樹分支大小母函數 / branch-size generating function
+# 形式: L1 claim  D2 walk  L2 forall  D1 tree
+
+# Yule 譜系樹: E[#clades of size k] = 2n / (k(k+1))
+let n = 48
+let counts = map(\k -> 2 * n / (k * (k + 1)), range(2, 47))
+claim total_clades := abs(sum(counts) - (n - 2)) < 0.2
+
+# 尾指數 -2: 兩點斜率
+let tail1 = 2 * n / (19 * 20)
+let tail2 = 2 * n / (39 * 40)
+claim power_law_tail := abs(log(tail2 / tail1) / log(39 / 19) + 2) < 0.1
+
+# 母函數閉式 B(z) = 2n (1 + (1-z) log(1-z) / z)，在 z = 1 有對數奇異點
+let Bz = sum(map(\k -> 2 * n * (0.5 ^ k) / (k * (k + 1)), range(1, 47)))
+let closed = 2 * n * (1 + (0.5 * log(0.5)) / 0.5)
+claim log_singularity := abs(Bz - closed) < 0.05
+
+# 具體樹上的分支大小（後序 walk 得到每棵子樹的節點數）
+tree T = {{1 | 2} | {3 | 4}}
+let sizes = walk postorder T as V { 1 + sum(V.kids) }
+claim subtree_root := sizes == 7
+
+# 每個 k 都有正機率且單調遞減
+forall k in [2, 3, 4, 5, 6] { 2 * n / (k * (k + 1)) > 2 * n / ((k + 1) * (k + 2)) }
+
+# ---- 交叉驗證輸出 ----
+let out_tail_slope = log(tail2 / tail1) / log(39 / 19)
+let out_gf_err = abs(Bz - closed)
+let out_total = sum(counts)

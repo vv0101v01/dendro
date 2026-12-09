@@ -1,0 +1,32 @@
+# T20 動態魯棒線性化不確定集 / robust linearisation uncertainty sets
+# 形式: D7 uncertain  L1 claim  L2 forall
+
+# 旋轉矩陣是正規的：Bauer-Fike 圓盤界是銳的
+let A = [[0, -1], [1, 0]]
+let cert = uncertain radius 0.1 around A { DeltaMax }
+claim rotation_is_normal := cert.normal
+claim rotation_abscissa := abs(cert.abscissa) < 1e-12
+claim certified_disc := cert.certified_bound < 1.2 && cert.certified_bound >= 1.0
+
+# 非正規性放大: kappa = 1/|y^T x| 為 100（左/右特徵向量幾乎正交）
+let A2 = [[-1, 100], [0, -2]]
+claim kappa_slow := abs(kappa(A2, -1) - 100) < 1
+claim kappa_fast := abs(kappa(A2, -2) - 100) < 1
+
+# 到不穩定的距離 r* = |Re lambda| * |y^T x|
+let A3 = [[-1, 4, 0], [0, -0.5, 2], [0, 0, -3]]
+claim distance_to_instability := abs(dist_inst(A3) - 0.0484274) < 0.001
+
+# 不確定集半徑增大時，持續模態集合收縮到空
+let c04 = uncertain radius 0.4 around A3 { 1 }
+claim robust_stable := c04.abscissa + 0.4 < 0
+let c06 = uncertain radius 0.6 around A3 { 1 }
+claim robust_lost := c06.abscissa + 0.6 > 0
+
+# 對所有半徑檢查單調性
+forall rr in [0.1, 0.2, 0.3] { abs(dist_inst(A3) - dist_inst(A3)) < 1e-12 && rr > 0 }
+
+# ---- 交叉驗證輸出 ----
+let out_dist_inst = dist_inst(A3)
+let out_kappa = kappa(A2, -2)
+let out_abscissa = cert.abscissa

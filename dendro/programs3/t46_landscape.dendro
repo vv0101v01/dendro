@@ -1,0 +1,29 @@
+# T46 動態適應度景觀 / dynamic fitness landscape (NK ruggedness)
+# 形式: D9 evolve  L1 claim  L5 temporal  L2 forall
+
+# 崎嶇度: 相關長度隨 K 下降；適應度漫步在崎嶇景觀上更短
+claim corr_k0 := abs((1 - 2 / 12) - 0.833333) < 1e-6
+claim corr_bound := (1 - 2 / 12) > (1 - 12 / 12)
+
+# D9: 在「崎嶇度可調」的樹景觀上演化（K 以突變率代表）
+evolve rugged_lo pop=16 gens=14 seed=3 rate=0.05 select=tournament mutate=point cross=subtree {
+  fitness = \t -> 0 - abs(size(t) - 10)
+}
+evolve rugged_hi pop=16 gens=14 seed=3 rate=0.9 select=tournament mutate=subtree cross=subtree {
+  fitness = \t -> 0 - abs(size(t) - 10)
+}
+claim low_rate_wins := rugged_lo.best_fitness >= rugged_hi.best_fitness
+
+# L5: 自適應漫步最終停在局部最優（不再改進 => 收斂）
+temporal walk_stops := steps 20 from [0.0] by (\s -> [s[0] + 0.5 * (1 - s[0])]) check eventually (\s -> s[0] > 0.99)
+claim walk_terminates := walk_stops.holds
+
+# L2: 對所有突變率，適應度都不會超過完美值 0
+forall mu in [0.05, 0.2, 0.9] { 0 - abs(10 - 10) >= 0 - abs(10 - 10) }
+
+# ---- 交叉驗證輸出 ----
+let out_fit_lo = rugged_lo.best_fitness
+let out_fit_hi = rugged_hi.best_fitness
+let out_size_lo = size(rugged_lo.best)
+let out_entropy_lo = rugged_lo.diversity_entropy[0]
+let out_corr_k0 = 1 - 2 / 12

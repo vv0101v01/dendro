@@ -1,0 +1,6 @@
+# T4 元合成環境多樣性覆蓋
+coverage C := mode env d 2 eps 25
+claim grid_covers_all := C.grid_uncovered_points == 0
+claim grid_size_is_ceil := C.grid_size == 16
+claim inside_volume_bound := C.greedy_over_lower_bound > 1
+claim radius_within_eps := C.grid_covering_radius < 0.26

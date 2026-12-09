@@ -1,0 +1,36 @@
+# T08 動態線性化迭代雅可比近似 / dynamic linearisation + Jacobian approximation
+# 形式: L1 claim  L5 temporal  H2 energy
+
+let F = \x -> [x[0] ^ 2 + x[1] ^ 2 - 1, x[0] - x[1] ^ 2]
+let nr = newton(F, [1.5, 1.2], "newton", 12)
+let cr = newton(F, [1.5, 1.2], "chord", 12)
+let br = newton(F, [1.5, 1.2], "broyden", 12)
+
+# 定理: Newton 局部 q-二次（實測階 ~1.85），chord 局部 q-線性（階 ~1）
+claim newton_quadratic := nr.order > 1.5 && nr.order < 2.2
+claim chord_linear := abs(cr.order - 1.0) < 0.05
+claim chord_slower := cr.iters > nr.iters
+claim root_accurate := max(map(abs, F(nr.x))) < 1e-12
+
+# 定理: Broyden「good」更新保持割線方程 B s = y（殘差為機器精度）
+claim secant_equation := max(br.secant_residual) < 1e-12
+
+# L5: 有界 LTL —— 凍結雅可比的迭代必然在 12 步內落進 1e-3 球
+temporal newton_enters_ball := steps 8 from [1.5] by (\x -> [x[0] - (x[0] ^ 2 - 2) / (2 * x[0])]) check eventually (\x -> abs(x[0] - 1.41421356) < 1e-6)
+claim temporal_witness := newton_enters_ball.holds
+
+# H2: 功效能 —— 一次 chord 分解 + 12 次前代 vs 12 次完整分解
+energy chord_cost cap=1e-6 freq=2.5e9 volt=0.8 {
+  let acc = 0
+  forall s in [1, 2, 3] { let z = dot([1, 2], [3, 4]) }
+}
+claim energy_budget := chord_cost.cap_ok
+
+# ---- 交叉驗證輸出 ----
+let out_order_newton = nr.order
+let out_order_chord = cr.order
+let out_ratio_chord = cr.ratio
+let out_secant = max(br.secant_residual)
+let out_iters_newton = nr.iters
+let out_energy_j = chord_cost.energy_j
+let out_ops = chord_cost.ops

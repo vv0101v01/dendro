@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # ── 1. 單元測試：三個 Python 版本 ────────────────────────────────────────
+  test:
+    name: pytest / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.13"
+          - python: "3.14"
+          - python: "3.15"
+            experimental: true      # 最新穩定版；若 runner 尚無此版本則僅警告
+    continue-on-error: ${{ matrix.experimental == true }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+
+      - name: 版本資訊
+        run: python -VV
+
+      - name: 安裝 pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: 位元組編譯（語法檢查）
+        run: python -m compileall -q dendro pedigree_algebra tests run_all.py ci
+
+      - name: 零第三方依賴守門
+        run: python ci/check_stdlib_only.py
+
+      - name: 單元測試（385 個斷言）
+        run: python -m pytest tests -q
+
+  # ── 2. DSL runner：五輪三軌驗證 ──────────────────────────────────────────
+  dsl-runners:
+    name: DSL runners（第一～七輪）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: 第三輪（18 形式）
+        run: python -m dendro.run_dsl3
+
+      - name: 第四輪（33 形式）
+        run: python -m dendro.run_dsl4
+
+      - name: 第五輪（39 形式）
+        run: python -m dendro.run_dsl5
+
+      - name: 第六輪（45 形式）
+        run: python -m dendro.run_dsl6
+
+      - name: 第七輪（47 形式：定理 ↔ 演算法）
+        run: python -m dendro.run_dsl7
+
+      - name: 上傳三軌驗證結果
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsl-results
+          path: report*/dsl_results.json
+          if-no-files-found: error
+
+  # ── 3. 全量計算（run_all.py）與報表產物 ─────────────────────────────────
+  report:
+    name: 全量計算 run_all.py
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: 執行
+        run: python run_all.py
+
+      - name: 產物齊備
+        run: |
+          test -s report/report.html
+          test -s report/results.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: |
+            report/report.html
+            report/results.json
+            report/report.md
+          if-no-files-found: error
